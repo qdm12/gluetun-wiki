@@ -44,6 +44,7 @@ indent = 2
 names = [
   "AirVPN",
   "Cyberghost",
+  "Docker Desktop",
   "ExpressVPN",
   "FastestVPN",
   "Giganews",
@@ -57,6 +58,7 @@ names = [
   "IVPN",
   "Markdown",
   "Mullvad",
+  "OrbStack",
   "Perfect Privacy",
   "Privado",
   "Private Internet Access",
