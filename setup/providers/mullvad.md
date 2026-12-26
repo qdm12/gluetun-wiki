@@ -48,3 +48,7 @@ services:
 ## Servers
 
 To see a list of servers available, [list the VPN servers with Gluetun](../servers.md#list-of-vpn-servers).
+
+## Internal Mullvad SOCKS5 proxy servers
+
+Once connected to Mullvad via OpenVPN or WireGuard, you can [connect to their internal SOCKS5 proxy servers](https://mullvad.net/en/servers). However, since these are resolving hostnames to private IP addresses (i.e. `fi-hel-wg-socks5-003.relays.mullvad.net` -> `10.1.2.3`), you need to specify in Gluetun `DNS_REBINDING_PROTECTION_EXEMPT_HOSTNAMES=*.relays.mullvad.net`.
