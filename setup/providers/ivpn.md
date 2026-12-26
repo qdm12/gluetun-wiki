@@ -44,7 +44,9 @@ services:
 ### OpenVPN only
 
 - `OPENVPN_USER` can be your email address or your account ID (`i-xxxx-xxxx-xxxx` or `ivpn-xxxx-xxxx-xxxx`)
-- `OPENVPN_PASSWORD` is needed if `OPENVPN_USER` is **not** your account ID.
+- `OPENVPN_PASSWORD` must be:
+  - set to a dummy value if `OPENVPN_USER` is your account ID
+  - set to your password if `OPENVPN_USER` is **not** your account ID.
 
 ### Wireguard only
 
