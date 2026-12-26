@@ -48,8 +48,18 @@ services:
 
 ### WireGuard only
 
-You can find both values below in the WireGuard configuration file provided by FastestVPN, which you can obtain by asking their support
-at [support@fastestvpn.com](mailto:support@fastestvpn.com).
+You can find both values below in the WireGuard configuration file provided by FastestVPN, which you can obtain by asking their support at [support@fastestvpn.com](mailto:support@fastestvpn.com).
+
+Alternatively, read it from FastestVPN's account API:
+
+```sh
+curl -H 'Content-Type: application/json; charset=UTF-8' \
+  -X POST https://api.fastestvpn.com/v2/authenticate \
+  -d '{"email":"you@example.com","password":"your_password","dev":1}' \
+  | jq '{private_key: .data.wg.key, address: .data.wg.ip}'
+```
+
+The returned `key` is your `WIREGUARD_PRIVATE_KEY` value, and the returned `ip` is the address part of your `WIREGUARD_ADDRESSES` value.
 
 - `WIREGUARD_PRIVATE_KEY` is your 32 bytes key in base64 format. It corresponds to the `PrivateKey` field value in the WireGuard configuration file.
 - `WIREGUARD_ADDRESSES` is the IP prefix to assign to the WireGuard interface, corresponding to the `Address` field value in the WireGuard configuration file.
