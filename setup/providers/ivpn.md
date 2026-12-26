@@ -1,4 +1,4 @@
-# Ivpn
+# IVPN
 
 ## TLDR
 
@@ -44,9 +44,11 @@ services:
 ### OpenVPN only
 
 - `OPENVPN_USER` can be your email address or your account ID (`i-xxxx-xxxx-xxxx` or `ivpn-xxxx-xxxx-xxxx`)
-- `OPENVPN_PASSWORD` is needed if `OPENVPN_USER` is **not** your account ID.
+- `OPENVPN_PASSWORD` must be:
+  - set to a dummy value if `OPENVPN_USER` is your account ID
+  - set to your password if `OPENVPN_USER` is **not** your account ID.
 
-### Wireguard only
+### WireGuard only
 
 - `WIREGUARD_PRIVATE_KEY` is your 32 bytes key in base64 format. Note this is specific by user and the same for all servers.
 - `WIREGUARD_ADDRESSES` is your IP network interface address in the format `xx.xx.xx.xx/xx`. Note this is specific by user and the same for all servers.
@@ -57,12 +59,12 @@ services:
 - `SERVER_CITIES`: Comma separated list of cities
 - `SERVER_HOSTNAMES`: Comma separated list of server hostnames. Beware this is the narrowest filter, so if you set this to a single hostname and this hostname disappears from the Gluetun servers data due to an update, your container will no longer work until this filter is changed. I would suggest avoiding it unless you know this reliability risk.
 - `ISP`: Comma separated list of ISPs
-- `WIREGUARD_ENDPOINT_PORT`: Custom Wireguard server endpoint port to use, which can be one of: `2049`, `2050`, `53`, `30587`, `41893`, `48574`, `58237`
+- `WIREGUARD_ENDPOINT_PORT`: Custom WireGuard server endpoint port to use, which can be one of: `2049`, `2050`, `53`, `30587`, `41893`, `48574`, `58237`
 - `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
 
 ## IPv6 tunneling with OpenVPN
 
-IPv6 is automatically enabled in the routing, firewall, wireguard and openvpn setup if it's supported.
+IPv6 is automatically enabled in the routing, firewall, WireGuard and openvpn setup if it's supported.
 
 If you want to tunnel IPv6:
 
@@ -72,7 +74,7 @@ If you want to tunnel IPv6:
     lsmod | grep ipv6
     ```
 
-    Should show something.
+   Should show something.
 1. Enable IPv6 in Docker for this container:
     - For a Docker run command, add the flag `--sysctl net.ipv6.conf.all.disable_ipv6=0` (or `--sysctl net.ipv6.conf.all.disable=0` on some systems)
     - For docker-compose.yml files, add this to your `gluetun` config block:

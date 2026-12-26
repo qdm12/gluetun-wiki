@@ -2,7 +2,7 @@
 
 ## Gather information
 
-You should gather information about the provider you want to add and add it in the corresponding Github issue.
+You should gather information about the provider you want to add and add it in the corresponding GitHub issue.
 
 In particular, you should have:
 
@@ -11,12 +11,12 @@ In particular, you should have:
     1. Does it support UDP? If yes, attach a configuration file for UDP (remove credentials)
     2. Does it support TCP? If yes, attach a configuration file for TCP (remove credentials)
     3. What are the user specific parts: username, password, private key, encryted private key, certificate?
-3. Does it support Wireguard? If yes:
-    1. The interface `PrivateKey` and `Address`, as well as an eventual `PreSharedKey`, are different for each server: the user should use the `custom` provider, do not implement anything for Wireguard
+3. Does it support WireGuard? If yes:
+    1. The interface `PrivateKey` and `Address`, as well as an eventual `PreSharedKey`, are different for each server: the user should use the `custom` provider, do not implement anything for WireGuard
     1. The interface `PrivateKey` and `Address`, as well as an eventual `PreSharedKey`, are the same for all servers:
         1. All the servers public keys are the same public key: precise the public key
         2. All the servers public keys can be obtained (API url, zip url, etc.), precise the way to get them
-        3. Servers public keys cannot be obtained or are user specific: the user should use the `custom` provider, do not implement anything for Wireguard
+        3. Servers public keys cannot be obtained or are user specific: the user should use the `custom` provider, do not implement anything for WireGuard
 
 You need to know the following:
 
@@ -35,8 +35,8 @@ You need to know the following:
     )
     ```
 
-    The string constant should be all lowercase without spacings or underscores.
-    Please make sure it is inserted in alphabetical order.
+   The string constant should be all lowercase without spacings or underscores.
+   Please make sure it is inserted in alphabetical order.
 1. Add the constant previously defined to the `All()` function in `internal/constants/providers/providers.go`:
 
     ```go
@@ -50,7 +50,7 @@ You need to know the following:
     }
     ```
 
-    Please make sure it is inserted in alphabetical order.
+   Please make sure it is inserted in alphabetical order.
 1. Copy the provider example directory `internal/provider/example` to `internal/provider/<provider-name>`.
 1. Rename the `package example` to `package yourprovider` from all the Go files in this newly copied directory.
 1. Update the `Provider`'s `Name() string` method to return `providers.YourProvider` instead of `providers.Example`.
@@ -65,7 +65,7 @@ You need to know the following:
     }
     ```
 
-    Please insert this entry in the map in alphabetical order.
+   Please insert this entry in the map in alphabetical order.
 
 ## Updater code
 
@@ -113,8 +113,7 @@ and remove them as you go. Notably, you should:
     defaults := utils.NewConnectionDefaults(443, 1194, 51820)
     ```
 
-    where the first one is for OpenVPN TCP, the second for OpenVPN UDP and the last for Wireguard (UDP).
-
+  where the first one is for OpenVPN TCP, the second for OpenVPN UDP and the last for WireGuard (UDP).
 - Modify the fields of the provider settings in `openvpnconf.go`:
 
     ```go
@@ -123,9 +122,9 @@ and remove them as you go. Notably, you should:
     }
     ```
 
-    to match the 'common' settings from their Openvpn configuration files.
-    Note several server-specific OpenVPN options come from the server information from the gluetun-servers package's provider json files.
-    Some are also automatically set for example if `VPN_INTERFACE=tun`.
+  to match the 'common' settings from their Openvpn configuration files.
+  Note several server-specific OpenVPN options come from the server information from the gluetun-servers package's provider json files.
+  Some are also automatically set for example if `VPN_INTERFACE=tun`.
 
 ## Settings validation
 
@@ -153,7 +152,7 @@ if *o.TCP && helpers.IsOneOf(vpnProvider,
 
 ## Markdown servers table formatting
 
-This is needed to easily generate a Markdown table of all the servers information for the provider, which in turn is used in the Github Wiki.
+This is needed to easily generate a Markdown table of all the servers information for the provider, which in turn is used in the GitHub Wiki.
 
 Register the new provider in `internal/models/markdown.go`:
 
@@ -195,7 +194,7 @@ And then add it to the `switch` in the method `ToMarkdown(headers ...string) (ma
   }
 ```
 
-## Github documentation
+## GitHub documentation
 
 - Add the provider name to the list of VPN service provider in `.github/ISSUE_TEMPLATE/bug.yml`:
 
@@ -212,7 +211,7 @@ And then add it to the `switch` in the method `ToMarkdown(headers ...string) (ma
           # ...
     ```
 
-    Please make sure it's inserted in the right alphabetical place in the list.
+  Please make sure it's inserted in the right alphabetical place in the list.
 - Add the provider name to the list of VPN service provider in `.github/labels.yml`:
 
     ```yml
@@ -227,8 +226,7 @@ And then add it to the `switch` in the method `ToMarkdown(headers ...string) (ma
     # ...
     ```
 
-    Please make sure it's inserted in the right alphabetical place in the list.
-
+  Please make sure it's inserted in the right alphabetical place in the list.
 - Add the provider name to service providers enumeration in the `README.md`:
 
     ```md

@@ -35,17 +35,17 @@ This can happen when running LXC containers.
 1. Since Proxmox 8.1 you can add devices to your lxc container and no longer have to rewrite the permissions to your tun device which is a security risk
     1. run this commands at your pve host system to **SET** device
 
-      ```sh
-      pct set 123245 -dev0 /dev/net/tun
-      pct reboot 12345
-      ```
+       ```sh
+       pct set 123245 -dev0 /dev/net/tun
+       pct reboot 12345
+       ```
 
     1. run this commands at your pve host system to **UNSET** device
 
-      ```sh
-      pct set 12345 -delete dev0
-      pct reboot 12345
-      ````
+       ```sh
+       pct set 12345 -delete dev0
+       pct reboot 12345
+       ````
 
 1. In your run command or docker-compose.yml, use:
 
@@ -53,7 +53,7 @@ This can happen when running LXC containers.
     --device /dev/net/tun:/dev/net/tun
     ```
 
-    or
+   or
 
     ```yml
     devices:
@@ -122,17 +122,17 @@ This happens on LXC containers.
 1. Since Proxmox 8.1 you can add devices to your lxc container and no longer have to rewrite the permissions to your tun device which is a security risk
     1. run this commands at your pve host system tu **SET** device
 
-      ```sh
-      pct set 123245 -dev0 /dev/net/tun
-      pct reboot 12345
-      ```
+       ```sh
+       pct set 123245 -dev0 /dev/net/tun
+       pct reboot 12345
+       ```
 
     1. run this commands at your pve host system to **UNSET** device
 
-      ```sh
-      pct set 12345 -delete dev0
-      pct reboot 12345
-      ````
+       ```sh
+       pct set 12345 -delete dev0
+       pct reboot 12345
+       ````
 
 1. In your run command or docker-compose.yml, use:
 
@@ -140,7 +140,7 @@ This happens on LXC containers.
     --device /dev/net/tun:/dev/net/tun
     ```
 
-    or
+   or
 
     ```yml
     devices:

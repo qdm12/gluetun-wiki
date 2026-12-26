@@ -45,13 +45,13 @@ services:
 - `VPN_PORT_FORWARDING`: defaults to `off` and can be set to `on` to enable port forwarding on the VPN server
 - `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
 
-## Wireguard
+## WireGuard
 
 💁 For now, native support cannot be added, but this is a slow work in progress.
 
-In the meantime, [@Kieros](https://github.com/Kieros) proposes to use [kylegrantlucas/pia-wg-config](https://github.com/kylegrantlucas/pia-wg-config) to extract a Wireguard configuration file which you can then use with the [custom provider](custom.md#wireguard).
+In the meantime, [@Kieros](https://github.com/Kieros) proposes to use [kylegrantlucas/pia-wg-config](https://github.com/kylegrantlucas/pia-wg-config) to extract a WireGuard configuration file which you can then use with the [custom provider](custom.md#wireguard).
 
-For VPN server port fowarding with Wireguard, you need to set:
+For VPN server port fowarding with WireGuard, you need to set:
 
 - `VPN_PORT_FORWARDING=on`
 - `VPN_PORT_FORWARDING_PROVIDER=private internet access`

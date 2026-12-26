@@ -31,7 +31,7 @@ services:
       - OPENVPN_CUSTOM_CONFIG=/gluetun/custom.conf
 ```
 
-### Wireguard
+### WireGuard
 
 ```sh
 docker run -it --rm --cap-add=NET_ADMIN \
@@ -65,7 +65,7 @@ services:
       - WIREGUARD_ADDRESSES=10.64.222.21/32
 ```
 
-💁 You can also bind mount a wireguard configuration file (ini format) to `/gluetun/wireguard/wg0.conf`.
+💁 You can also bind mount a WireGuard configuration file (ini format) to `/gluetun/wireguard/wg0.conf`.
 
 ⚠️ Note you MUST for now use an IP address for `WIREGUARD_ENDPOINT_IP`, domain names are not supported.
 Subscribe to [this issue](https://github.com/qdm12/gluetun/issues/2680) to be notified when this is supported.
@@ -108,7 +108,7 @@ services:
       - AMNEZIAWG_JMAX=20
 ```
 
-💁 You can also bind mount a wireguard configuration file (ini format) to `/gluetun/amneziawg/awg0.conf`.
+💁 You can also bind mount a WireGuard configuration file (ini format) to `/gluetun/amneziawg/awg0.conf`.
 
 ⚠️ Note you MUST for now use an IP address for `WIREGUARD_ENDPOINT_IP`, domain names are not supported.
 Subscribe to [this issue](https://github.com/qdm12/gluetun/issues/2680) to be notified when this is supported.
@@ -121,7 +121,7 @@ Subscribe to [this issue](https://github.com/qdm12/gluetun/issues/2680) to be no
 
 - `OPENVPN_CUSTOM_CONFIG`: Path to your custom configuration file.
 
-### Wireguard only
+### WireGuard only
 
 - `WIREGUARD_ENDPOINT_IP`: the server endpoint IP address
 - `WIREGUARD_ENDPOINT_PORT`: the server endpoint port

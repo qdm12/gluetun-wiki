@@ -19,7 +19,7 @@ The program comes with more than 10,000 IP addresses built in the program, split
 
 These however can get outdated. In this case, you have multiple options:
 
-- Pull the latest Docker image `docker pull qmcgaw/gluetun`. I update myself the server information *hardcoded* in the program from time to time, so you will get new ones by updating gluetun.
+- Pull the latest Docker image `docker pull qmcgaw/gluetun`. I update myself the server information *hardcoded* in the program from time to time, so you will get new ones by updating Gluetun.
 - [Update the VPN servers list yourself](../setup/servers.md#update-the-vpn-servers-list).
 
 ## What is all this Go code

@@ -13,8 +13,8 @@ I ran multiple tests using different clients, servers and regions to clarify all
 - The VPN protocol (`VPN_TYPE=openvpn` or `VPN_TYPE=wireguard`):
   - `wireguard` is almost always slower than `openvpn`, maybe due to server load.
   - `wireguard` does have a more significant impact on low power devices (+15% speeds)
-- Wireguard running in the kernel space can bring significant gains, depending on the device (see [this report](https://github.com/qdm12/gluetun/issues/134#issuecomment-1500962965))
-- VPN server for OpenVPN and Wireguard are often not the same even for the same location, and so have different server load
+- WireGuard running in the kernel space can bring significant gains, depending on the device (see [this report](https://github.com/qdm12/gluetun/issues/134#issuecomment-1500962965))
+- VPN server for OpenVPN and WireGuard are often not the same even for the same location, and so have different server load
 - The speedtest server can give very different results over time
 - The difference of results from one speedtest server to another (even in the same city) can be largely different
 - Bandwidth fluctuates during the day due to other VPN clients on a particular server
@@ -25,7 +25,7 @@ I ran multiple tests using different clients, servers and regions to clarify all
 
 ### Investigations
 
-- Running OpenVPN **or** Wireguard natively on Windows gives higher bandwidths than when using a container on a Linux host. This is even stranger since Wireguard is supported, since its implementation is the same one for both Gluetun and the Wireguard Windows client. My only explanation is that Docker causes a bottleneck. **This should be investigated once gluetun can be run out of a container as a binary**.
+- Running OpenVPN **or** WireGuard natively on Windows gives higher bandwidths than when using a container on a Linux host. This is even stranger since WireGuard is supported, since its implementation is the same one for both Gluetun and the WireGuard Windows client. My only explanation is that Docker causes a bottleneck. **This should be investigated once Gluetun can be run out of a container as a binary**.
 
 💁 [@bjoli](https://github.com/bjoli) [reported](https://github.com/qdm12/gluetun-wiki/issues/54) that running Gluetun and other containers in the same Pod using Podman gives great bandwidth results! So this might all be due to simply Docker.
 
@@ -41,10 +41,10 @@ I ran multiple tests using different clients, servers and regions to clarify all
 - The Mullvad VPN service provider is used
 - We test on multiple machines:
 
-    | Nickname | Host OS | Docker | CPU | CPU arch | CPU virtual cores |
-    | --- | --- | --- | --- | --- | --- |
-    | `windows` | Windows | Docker desktop on WSL2 | AMD 5900x | `amd64` | `24` |
-    | `arch` | Arch Linux | Docker | AMD 2600x | `amd64` | `12` |
+  | Nickname | Host OS | Docker | CPU | CPU arch | CPU virtual cores |
+  | --- | --- | --- | --- | --- | --- |
+  | `windows` | Windows | Docker desktop on WSL2 | AMD 5900x | `amd64` | `24` |
+  | `arch` | Arch Linux | Docker | AMD 2600x | `amd64` | `12` |
 
 - We use `speedtest-cli` to test the bandwidth on all speedtest hosts with:
 
@@ -52,14 +52,13 @@ I ran multiple tests using different clients, servers and regions to clarify all
     speedtest-cli --no-upload --server <server-id>
     ```
 
-    On Windows I use: `speedtest -s <server-id>`
-
+  On Windows I use: `speedtest -s <server-id>`
 - We use the following Speedtest servers
 
-    | Nickname | ID | Name | Distance to VPN server |
-    | --- | --- | --- | --- |
-    | `amsterdam` | `26425` | ExtraIP (Amersfoort, Netherlands) | 41.77 km |
-    | `montreal` | `4393` | TELUS (Montreal, QC, Canada) | 0.35 km |
+  | Nickname | ID | Name | Distance to VPN server |
+  | --- | --- | --- | --- |
+  | `amsterdam` | `26425` | ExtraIP (Amersfoort, Netherlands) | 41.77 km |
+  | `montreal` | `4393` | TELUS (Montreal, QC, Canada) | 0.35 km |
 
 ### Results
 
@@ -67,15 +66,21 @@ I ran multiple tests using different clients, servers and regions to clarify all
 
 | VPN server | Speedtest server | Machine | VPN client host | Speedtest host | Protocol | Highest of 3 download Mbps |
 | --- | --- | --- | --- | --- | --- | --- |
-| `nl-ams-001` | `amsterdam`  | `arch` | `gluetun` | `gluetun` | `openvpn` | `110` |
+| `nl-ams-001` | `amsterdam` | `arch` | `gluetun` | `gluetun` | `openvpn` | `110` |
 | `nl1-wireguard` | `amsterdam` | `arch` | `gluetun` | `gluetun` | `wireguard` | `85` |
-| `nl-ams-001` | `amsterdam`  | `windows` | `gluetun` | `gluetun` | `openvpn` | `54` |
-| `nl1-wireguard` | `amsterdam` | `windows` | `gluetun` | `gluetun` |  `wireguard` | `42`  |
-| `nl-ams-001` | `amsterdam`  | `windows` | native | native | `openvpn` | `206` |
+| `nl-ams-001` | `amsterdam` | `windows` | `gluetun` | `gluetun` | `openvpn` | `54` |
+| `nl1-wireguard` | `amsterdam` | `windows` | `gluetun` | `gluetun` | `wireguard` | `42` |
+| `nl-ams-001` | `amsterdam` | `windows` | native | native | `openvpn` | `206` |
 | `nl1-wireguard` | `amsterdam` | `windows` | native | native | `wireguard` | `115` |
 | `ca-mtr-101` | `montreal` | `arch` | `gluetun` | `gluetun` | `openvpn` | `310` |
 | `ca10-wireguard` | `montreal` | `arch` | `gluetun` | `gluetun` | `wireguard` | `310` |
 | `ca-mtr-101` | `montreal` | `windows` | `gluetun` | `gluetun` | `openvpn` | `194` |
-| `ca10-wireguard` | `montreal` | `windows` | `gluetun` | `gluetun` |  `wireguard` | `210` |
+| `ca10-wireguard` | `montreal` | `windows` | `gluetun` | `gluetun` | `wireguard` | `210` |
 | `ca-mtr-101` | `montreal` | `windows` | native | native | `openvpn` | `530` |
 | `ca10-wireguard` | `montreal` | `windows` | native | native | `wireguard` | `512` |
+
+## Extra data points
+
+### Docker Desktop to OrbStack
+
+According to @grahamefendle, this made the jump from 650Mbps to 1000Mbps.

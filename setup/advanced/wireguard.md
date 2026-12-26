@@ -1,16 +1,16 @@
-# Wireguard
+# WireGuard
 
 ## Kernelspace
 
-If you don't have Wireguard in your kernel (👀 Synology users), you can install them following [@macdis' comment](https://github.com/qdm12/gluetun/issues/134#issuecomment-1500962965) which might bring significant [bandwidth gains](../../faq/bandwidth.md).
+If you don't have WireGuard in your kernel (👀 Synology users), you can install them following [@macdis' comment](https://github.com/qdm12/gluetun/issues/134#issuecomment-1500962965) which might bring significant [bandwidth gains](../../faq/bandwidth.md).
 
-## Load Wireguard Kernel module
+## Load WireGuard kernel module
 
-Some systems do not load automatically the Wireguard module at start.
+Some systems do not load automatically the WireGuard module at start.
 
 The more appropriate way is to configure your system to run `modprobe wireguard` at boot before launching Docker.
 
-Alternatively, `modprobe` is natively implemented in Gluetun. This one is used to try loading the Wireguard kernel module if it is not found.
+Alternatively, `modprobe` is natively implemented in Gluetun. This one is used to try loading the WireGuard kernel module if it is not found.
 To do so however, you need to:
 
 - add the `SYS_MODULE` container capability

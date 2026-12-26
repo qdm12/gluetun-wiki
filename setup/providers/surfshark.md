@@ -46,7 +46,7 @@ services:
 - `OPENVPN_USER` which you can find in VPN > Manual setup > Credentials
 - `OPENVPN_PASSWORD` which you can find in VPN > Manual setup > Credentials
 
-### Wireguard only
+### WireGuard only
 
 - `WIREGUARD_PRIVATE_KEY` is your 32 bytes key in base64 format. The private key can only be registered (and eventually generated) with these steps:
   1. Log into your Surfshark account
@@ -57,9 +57,9 @@ services:
   1. Select *I don't have a keypair* and enter a name for the key
   1. Select *Generate a new keypair*
   1. Use the **Private key** value for the `WIREGUARD_PRIVATE_KEY` environment variable
-  1. Next select a location and download the config file (Ignore the information on screen as it will not work with GlueTUN)
+  1. Next select a location and download the config file (Ignore the information on screen as it will not work with Gluetun)
   1. Within the config file obtain the IP on the `Address` line this is used for the `WIREGUARD_ADDRESSES` to connect.
-- `WIREGUARD_ADDRESSES` is the Wireguard IP network interface address in CIDR format `xx.xx.xx.xx/xx`. To obtain it, first download a Wireguard configuration file using same steps as for `WIREGUARD_PRIVATE_KEY` above. In the configuration file, locate the `Address` value. This one should contain a comma delimited list of an IPv4 and IPv6 address, so use the IPv4 address (usually the first one) as the value for the `WIREGUARD_ADDRESSES` environment variable. You can add the IPv6 address if your setup supports IPv6. Note this is the same value for all Surfshark servers and for your private key.
+- `WIREGUARD_ADDRESSES` is the WireGuard IP network interface address in CIDR format `xx.xx.xx.xx/xx`. To obtain it, first download a WireGuard configuration file using same steps as for `WIREGUARD_PRIVATE_KEY` above. In the configuration file, locate the `Address` value. This one should contain a comma delimited list of an IPv4 and IPv6 address, so use the IPv4 address (usually the first one) as the value for the `WIREGUARD_ADDRESSES` environment variable. You can add the IPv6 address if your setup supports IPv6. Note this is the same value for all Surfshark servers and for your private key.
 
 ## Optional environment variables
 

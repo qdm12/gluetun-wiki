@@ -6,5 +6,5 @@ Each file contains a separate topic.
 - [Firewall](firewall.md)
 - [Healthcheck](healthcheck.md)
 - [Bandwidth speeds](bandwidth.md)
-- [Wireguard](wireguard.md)
+- [WireGuard](wireguard.md)
 - [Other explanations](others.md)

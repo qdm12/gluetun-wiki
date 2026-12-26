@@ -23,7 +23,7 @@ All routes are now private by default and **require** authentication to be setup
 
 ### Configuration
 
-For the *lazies* not willing to setup a configuration file, you can set the environment variable `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` to a JSON string defining the default role to use for all routes not covered in the auth  configuration file. For example:
+For the *lazies* not willing to setup a configuration file, you can set the environment variable `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE` to a JSON string defining the default role to use for all routes not covered in the auth configuration file. For example:
 
 - `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE='{"auth":"basic","username":"myusername","password":"mypassword"}'`
 - `HTTP_CONTROL_SERVER_AUTH_DEFAULT_ROLE='{"auth":"apikey","apikey":"myapikey"}'`
@@ -49,9 +49,8 @@ For the less lazy users, you can do the following, on top of the above as well:
     auth = "none"
     ```
 
-    See more details on authentication methods in the section below.
-    Note the `name` field is only for logs and has no other functional purpose.
-
+   See more details on authentication methods in the section below.
+   Note the `name` field is only for logs and has no other functional purpose.
 1. Bind mount the file you created to `/gluetun/auth/config.toml`. This container path can be changed with `HTTP_CONTROL_SERVER_AUTH_CONFIG_FILEPATH` if needed.
 1. Restart the container for the configuration file to take effect.
 
@@ -78,7 +77,7 @@ For the less lazy users, you can do the following, on top of the above as well:
     apikey = "myapikey"
     ```
 
-    You can generate an API key by running `docker run --rm qmcgaw/gluetun genkey` which will ouptut a 22 character [base 58](https://en.wikipedia.org/wiki/Binary-to-text_encoding#Encoding_standards) value which is suitable as an `apikey`.
+  You can generate an API key by running `docker run --rm qmcgaw/gluetun genkey` which will ouptut a 22 character [base 58](https://en.wikipedia.org/wiki/Binary-to-text_encoding#Encoding_standards) value which is suitable as an `apikey`.
 
 ### Use from a web page
 
@@ -92,15 +91,15 @@ The web page still has to authenticate, by setting the `X-API-Key` or `Authoriza
 
 ⚠️ Do not use `*` together with the `none` authentication method, or any website you visit could read and change your Gluetun settings.
 
-### Security over the Internet
+### Security over the internet
 
 If you expose the server over the Internet, make sure you use TLS to exchange data with the server ⚠️
 You can do so for example by using an http reverse proxy such as Caddy.
 If you don't, anyone between your client device and Gluetun can see the data exchanged, including credentials.
 
-## OpenVPN and Wireguard
+## OpenVPN and WireGuard
 
-The HTTP control server allows to modify the state of OpenVPN or Wireguard.
+The HTTP control server allows to modify the state of OpenVPN or WireGuard.
 
 - HTTP GET to `/v1/vpn/status` to obtain the current status of the VPN, such as `{"status":"running"}`
 - HTTP PUT to `/v1/vpn/status` with a body `{"status":"running"}` or `{"status":"stopped"}` to respectively start or stop the VPN

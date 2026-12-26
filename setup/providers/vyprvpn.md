@@ -25,7 +25,7 @@ services:
       - SERVER_REGIONS=Netherlands
 ```
 
-💁 To use with Wireguard, see [the custom provider Wireguard section](custom.md#wireguard).
+💁 To use with WireGuard, see [the custom provider WireGuard section](custom.md#wireguard).
 
 ## Required environment variables
 
@@ -46,7 +46,7 @@ You need to disable the NAT firewall in the Manage services section of your acco
 
 All the ports will then be forwarded to you, so it's like you are running alone on the VPN server.
 
-Therefore, you only need to allow these ports through the gluetun firewall by setting the ports you need in `FIREWALL_VPN_INPUT_PORTS`.
+Therefore, you only need to allow these ports through the Gluetun firewall by setting the ports you need in `FIREWALL_VPN_INPUT_PORTS`.
 For example `FIREWALL_VPN_INPUT_PORTS=8000,9000`.
 
 ## Servers
