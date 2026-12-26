@@ -2,7 +2,7 @@
 
 ![Visitors count](https://visitor-badge.laobi.icu/badge?page_id=gluetun.setup.docker-secrets)
 
-💁 Note this is **a bit pointless**, since gluetun already takes care of unsetting sensitive environment variables after reading them at start.
+💁 Note this is **a bit pointless**, since Gluetun already takes care of unsetting sensitive environment variables after reading them at start.
 
 If you use Docker Compose or Docker Swarm, you can optionally use [Docker secret files](https://docs.docker.com/engine/swarm/secrets/) for all sensitive values such as your Openvpn credentials, instead of using environment variables.
 

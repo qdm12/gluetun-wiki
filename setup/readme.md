@@ -7,15 +7,15 @@ If this is your first time, and are you a...
 
 Then go to the [providers](providers) directory and pick your VPN provider to get started.
 
-Do you want to use *Wireguard* with a custom configuration? Check out the [Custom provider page](providers/custom.md).
+Do you want to use *WireGuard* with a custom configuration? Check out the [Custom provider page](providers/custom.md).
 
 Other setup pages are available in this directory, notably:
 
-- [Connect a container to gluetun](connect-a-container-to-gluetun.md)
-- [Connect a LAN device to gluetun](connect-a-lan-device-to-gluetun.md)
+- [Connect a container to Gluetun](connect-a-container-to-gluetun.md)
+- [Connect a LAN device to Gluetun](connect-a-lan-device-to-gluetun.md)
 - [Port mapping](port-mapping.md)
 - [Docker image tags](docker-image-tags.md)
 - [Servers listing and updating](servers.md)
-- [Wireguard](wireguard.md)
+- [WireGuard](wireguard.md)
 
 🐛 Found a bug in the Wiki?! [Please create an issue](https://github.com/qdm12/gluetun-wiki/issues/new)

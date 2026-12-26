@@ -1,4 +1,4 @@
-# Gluetun Wiki
+# Gluetun wiki
 
 ![Visitors count](https://visitor-badge.laobi.icu/badge?page_id=gluetun.wiki)
 
@@ -12,7 +12,7 @@
 
 ❤️😠 help the Gluetun community and fight the AI slop scam website `gluetun[dot]org` by setting `BORINGPOLL_GLUETUNORG=on` on the latest image. See [setup/others](setup/options/others.md).
 
-💁‍♂️ If you have a Github account, you might want to start Copilot for free to ask your question!
+💁‍♂️ If you have a GitHub account, you might want to start Copilot for free to ask your question!
 
 ![Copilot computer](./media/copilot.computer.gif)
  __

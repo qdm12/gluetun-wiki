@@ -9,7 +9,7 @@ This is caused by two factors:
 1. Kubernetes shares IP rules across the entire pod even if multiple Gluetun containers are running in the same pod
 1. Abrupt Gluetun exits which can be caused by a node shutdown, power event or just Gluetun hanging at shutdown (I'm working on fixing this)
 
-To resolve this, change the update strategy from `RollingUpdate` to `Recreate` strategy AND add post start command to ensure IP rules are deleted, for example for Wireguard:
+To resolve this, change the update strategy from `RollingUpdate` to `Recreate` strategy AND add post start command to ensure IP rules are deleted, for example for WireGuard:
 
 ```yml
 apiVersion: apps/v1

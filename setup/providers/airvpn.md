@@ -2,7 +2,7 @@
 
 ## TLDR
 
-### Wireguard
+### WireGuard
 
 ```sh
 docker run -it --rm --cap-add=NET_ADMIN --device /dev/net/tun \
@@ -66,13 +66,13 @@ services:
 ## Required environment variables
 
 - `VPN_SERVICE_PROVIDER=airvpn`
-- For Wireguard:
+- For WireGuard:
   - `VPN_TYPE=wireguard`
   - `WIREGUARD_PRIVATE_KEY`
   - `WIREGUARD_PRESHARED_KEY`
   - `WIREGUARD_ADDRESSES`
 
-  You can get each of these Wireguard values you need from the Config Generator in the AirVPN Client Area.
+  You can get each of these WireGuard values you need from the Config Generator in the AirVPN Client Area.
 
 ## Optional environment variables
 

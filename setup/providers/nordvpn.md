@@ -23,7 +23,7 @@ docker run -it --rm --cap-add=NET_ADMIN --device /dev/net/tun \
 -e SERVER_COUNTRIES=Netherlands qmcgaw/gluetun
 ```
 
-[▶️ obtain your Wireguard private key](#obtain-your-wireguard-private-key)
+[▶️ obtain your WireGuard private key](#obtain-your-wireguard-private-key)
 
 ```yml
 version: "3"
@@ -51,7 +51,7 @@ services:
 - `OPENVPN_USER`
 - `OPENVPN_PASSWORD`
 
-### Wireguard only
+### WireGuard only
 
 - `WIREGUARD_PRIVATE_KEY`
 
@@ -64,7 +64,7 @@ services:
 - `SERVER_CATEGORIES`: Comma separated list of server categories
 - `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
 
-## Obtain your Wireguard private key
+## Obtain your WireGuard private key
 
 Update 2023-09-24: you need to retrieve it from their web interface in manual setup section, see [this comment](https://github.com/qdm12/gluetun-wiki/issues/15).
 

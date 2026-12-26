@@ -36,7 +36,7 @@ Notes:
   - `{{PORT}}` is replaced by the first port that has been forwarded, for example `1234`
   - `{{VPN_INTERFACE}}` is replaced by the VPN network interface name, by default it's always `tun0`
 - shell specific syntax such as `&&` is not understood in the command, and one should use `/bin/sh -c "my shell syntax"` to do so if they want.
-- one can bind mount a shell script in Gluetun and execute it with for example `VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c /gluetun/myscript.sh` - 💁  feel free to propose a pull request to add commonly used shell scripts for port forwarding!
+- one can bind mount a shell script in Gluetun and execute it with for example `VPN_PORT_FORWARDING_UP_COMMAND=/bin/sh -c /gluetun/myscript.sh` - 💁 feel free to propose a pull request to add commonly used shell scripts for port forwarding!
 - the output of the command is written to the port forwarding logger within Gluetun
 
 ### qBittorrent example
@@ -65,7 +65,7 @@ For example, if you have a web server (nginx, caddy, apache) listening on port 8
 
 Assuming:
 
-- your gluetun container name is `gluetun`
+- your Gluetun container name is `gluetun`
 - your VPN public IP address is `99.99.99.99`
 - your VPN port forwarded is `4567`
 

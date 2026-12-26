@@ -25,7 +25,7 @@ services:
       - SERVER_COUNTRIES=Netherlands
 ```
 
-💁 To use with Wireguard, see [the custom provider Wireguard section](custom.md#wireguard).
+💁 To use with WireGuard, see [the custom provider WireGuard section](custom.md#wireguard).
 
 ## Required environment variables
 
