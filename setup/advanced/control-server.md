@@ -79,6 +79,18 @@ For the less lazy users, you can do the following, on top of the above as well:
 
   You can generate an API key by running `docker run --rm qmcgaw/gluetun genkey` which will ouptut a 22 character [base 58](https://en.wikipedia.org/wiki/Binary-to-text_encoding#Encoding_standards) value which is suitable as an `apikey`.
 
+### Use from a web page
+
+By default, browsers prevent a web page, such as a dashboard, from reading the control server responses. To allow it, set `HTTP_CONTROL_SERVER_CORS_ALLOWED_ORIGINS` to the origin of the web page. An origin is the scheme, host and port only, without a trailing slash. Leave out the port if it is the default one (80 for `http`, 443 for `https`), as browsers do. Wildcard subdomains are not supported. For example:
+
+- `HTTP_CONTROL_SERVER_CORS_ALLOWED_ORIGINS=http://192.168.1.10:3000`
+- `HTTP_CONTROL_SERVER_CORS_ALLOWED_ORIGINS=http://192.168.1.10:3000,https://dashboard.example.com` for multiple origins, without spaces around the comma
+- `HTTP_CONTROL_SERVER_CORS_ALLOWED_ORIGINS=*` for every origin
+
+The web page still has to authenticate, by setting the `X-API-Key` or `Authorization` header.
+
+⚠️ Do not use `*` together with the `none` authentication method, or any website you visit could read and change your Gluetun settings.
+
 ### Security over the internet
 
 If you expose the server over the Internet, make sure you use TLS to exchange data with the server ⚠️
