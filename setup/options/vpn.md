@@ -18,3 +18,7 @@
 - shell specific syntax such as `&&` is not understood in the command, and one should use `/bin/sh -c "my shell syntax"` to do so if they want.
 - one can bind mount a shell script in Gluetun and execute it with for example `VPN_UP_COMMAND=/bin/sh -c /gluetun/myscript.sh` - 💁 feel free to propose a pull request to add commonly used shell scripts.
 - the output of the command is written to the VPN logger within Gluetun
+
+## Path MTU discovery
+
+See the dedicated [path MTU discovery options](./pmtud.md) page.
