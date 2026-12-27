@@ -7,7 +7,7 @@
 | Variable | Default | Choices | Description |
 | --- | --- | --- | --- |
 | `VPN_SERVICE_PROVIDER` | `private internet access` | Valid VPN provider | Specify a supported VPN provider to use |
-| `VPN_TYPE` | `openvpn` | `openvpn` or `wireguard` | VPN protocol to use. Not all providers support WireGuard. |
+| `VPN_TYPE` | `openvpn` | `openvpn`, `wireguard` or `amneziawg` | VPN protocol to use. Not all providers support WireGuard, and AmneziaWG is only supported with the [custom provider](../amneziawg.md). |
 | `VPN_INTERFACE` | `tun0` | Any interface name | Specify a custom network interface name to use |
 | `VPN_UP_COMMAND` | | Shell command | Command to run when the VPN connection goes up. You can use the following template variables if needed: `{{VPN_INTERFACE}}` |
 | `VPN_DOWN_COMMAND` | | Shell command | Command to run when the VPN connection goes down. You can use the following template variables if needed: `{{VPN_INTERFACE}}` |
