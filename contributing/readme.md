@@ -37,7 +37,6 @@ I am currently looking for credentials, for both WireGuard and OpenVPN ideally, 
 - IVPN
 - ~Mullvad~
 - nordvpn
-- Perfect Privacy
 - Privado
 - ~Private Internet Access~
 - PrivateVPN
