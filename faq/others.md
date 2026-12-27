@@ -2,14 +2,10 @@
 
 ## What files does it download after tunneling
 
-If `DOT=off`, Unbound won't run and therefore no file will be downloaded by the program at all.
+After tunneling, it downloads at start (and periodically if `DNS_UPDATE_PERIOD` is not `0`):
 
-If `DOT=on`, after tunneling, it downloads at start (and periodically if `DNS_UPDATE_PERIOD` is not `0`):
-
-- [DNS named root](https://github.com/qdm12/files/blob/master/named.root.updated) and the [DNS root key](https://github.com/qdm12/files/blob/master/root.key.updated) for Unbound
-- If `BLOCK_MALICIOUS=on`: [Malicious hostnames and IP addresses block lists](https://github.com/qdm12/files) for Unbound
-- If `BLOCK_SURVEILLANCE=on`: [Surveillance hostnames and IP addresses block lists](https://github.com/qdm12/files) for Unbound
-- If `BLOCK_ADS=on`: [Ads hostnames and IP addresses block lists](https://github.com/qdm12/files) for Unbound
+- If `BLOCK_MALICIOUS=on`: [Malicious hostnames and IP addresses block lists](https://github.com/qdm12/files)
+- If `BLOCK_ADS=on`: [Ads hostnames and IP addresses block lists](https://github.com/qdm12/files)
 
 ## Server information
 
@@ -22,7 +18,7 @@ The program comes with more than 10,000 IP addresses built in the program, split
 
 These however can get outdated. In this case, you have multiple options:
 
-- Pull the latest Docker image `docker pull qmcgaw/gluetun`. I update myself the server information *hardcoded* in the program from time to time, so you will get new ones by updating gluetun.
+- Pull the latest Docker image `docker pull qmcgaw/gluetun`. I update myself the server information *hardcoded* in the program from time to time, so you will get new ones by updating Gluetun.
 - [Update the VPN servers list yourself](../setup/servers.md#update-the-vpn-servers-list).
 
 ## What is all this Go code
@@ -37,6 +33,6 @@ It allows for:
 - ease of implementing new features
 - faster start time
 - asynchronous/parallel operations
-- Restarting openvpn/unbound when needed without quitting the container
+- Restarting openvpn/dns when needed without quitting the container
 
 It is mostly made of the [internal directory](https://github.com/qdm12/gluetun/tree/master/internal) and the entry Go file [cmd/main.go](https://github.com/qdm12/gluetun/blob/master/cmd/gluetun/main.go).

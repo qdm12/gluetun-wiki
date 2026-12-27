@@ -15,7 +15,7 @@ You can use an Openvpn configuration file instead of using the built in provider
 
 In the following we assume your custom openvpn configuration file is named `custom.conf`. Note this can be named something else, for example `autralia.ovpn`.
 
-1. Replace the VPN server hostname by one of its IP addresses. In `custom.conf`, find the line starting with `remote`. The second field is the VPN server hostname. If it is not an IP address, you need to DNS resolve it, for example with `nslookup domain.com` and replace the hostname field with one of its corresponding IP addresses. This is the case as gluetun's firewall is designed not to leak anything including an initial DNS resolution when starting.
+1. Replace the VPN server hostname by one of its IP addresses. In `custom.conf`, find the line starting with `remote`. The second field is the VPN server hostname. If it is not an IP address, you need to DNS resolve it, for example with `nslookup domain.com` and replace the hostname field with one of its corresponding IP addresses. This is the case as Gluetun's firewall is designed not to leak anything including an initial DNS resolution when starting.
 1. Bind mount your `custom.conf` file to `/gluetun/custom.conf`. If you have other files such as `ca.crt` or `up.sh`, bind mount them to `/gluetun/` as well.
 1. If you have other files referenced in your `custom.conf` such as `ca ca.crt` or `up up.sh`, change the paths to be absolute such as `ca /gluetun/ca.crt` and `up /gluetun/up.sh`. This is because your configuration file `custom.conf` is read, parsed, modified and written somewhere else at runtime.
 1. Set the environment variables:
@@ -67,7 +67,7 @@ Otherwise, `user ${OPENVPN_PROCESS_USER}` option is added or overridden.
     pull-filter ignore "ifconfig-ipv6"
     ```
 
-    And the `tun-ipv6` option is removed.
+  And the `tun-ipv6` option is removed.
 
 #### Options overridden if variables are set
 

@@ -4,9 +4,9 @@ The firewall right now is managed by `iptables` (`iptables-nft` preferred, and f
 
 ## `Table does not exist (do you need to insmod?)`
 
-### Raspberry Pis
+### Raspberry Pi
 
-This is common on Raspberry Pis.
+This is common on Raspberry Pi.
 
 If you encounter the error:
 

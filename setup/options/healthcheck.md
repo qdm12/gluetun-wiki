@@ -6,8 +6,8 @@
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `HEALTH_TARGET_ADDRESS` | `cloudflare.com:443` | Address to ping on every **internal** health check |
-| `HEALTH_VPN_DURATION_INITIAL` | `6s` | Initial duration to wait for the VPN to be ready before restarting it |
-| `HEALTH_VPN_DURATION_ADDITION` | `5s` | Additional duration to add to the wait time for each consecutive failure of the VPN |
-| `HEALTH_SUCCESS_WAIT_DURATION` | `5s` | Duration to wait after a success check to perform another check |
+| `HEALTH_TARGET_ADDRESSES` | `cloudflare.com:443,github.com:443` | Addresses to TCP+TLS dial on connection establishment and then every 5 minutes. Extra addresses are used as fallbacks. |
+| `HEALTH_ICMP_TARGET_IPS` | `1.1.1.1,8.8.8.8` | Addresses to ICMP ping every minute after connection. Extra addresses are used as fallbacks. Set a single unspecified address `0.0.0.0` to ping the VPN server IP address instead, although this can be less reliable. |
+| `HEALTH_SMALL_CHECK_TYPE` | `icmp` or `dns` | Type of the small check done every minute: `icmp` sends an ICMP echo request to `HEALTH_ICMP_TARGET_IPS`, `dns` performs a plain DNS lookup over UDP. Gluetun falls back to `dns` automatically when ICMP is not permitted, for example when the container cannot open a raw socket. |
 | `HEALTH_SERVER_ADDRESS` | `127.0.0.1:9999` | Internal health check server listening address |
+| `HEALTH_RESTART_VPN` | `on` | Auto healing feature. I highly suggest keeping this on. You can keep it off to debug why your connection goes unstable. |

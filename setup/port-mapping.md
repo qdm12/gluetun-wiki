@@ -2,7 +2,7 @@
 
 ![Visitors count](https://visitor-badge.laobi.icu/badge?page_id=gluetun.setup.port-mapping)
 
-You can access ports of containers connected to gluetun by port mapping ports on the `gluetun` container.
+You can access ports of containers connected to Gluetun by port mapping ports on the `gluetun` container.
 
 For example, to access port `9000` of container `xyz` connected to Gluetun, publish port `9000:9000` for the Gluetun container and access it at localhost:9000.
 

@@ -46,19 +46,30 @@ services:
 - `OPENVPN_USER`
 - `OPENVPN_PASSWORD`
 
-### Wireguard only
+### WireGuard only
 
-You can find both values below in the Wireguard configuration file provided by FastestVPN, which you can obtain by asking their support
-at [support@fastestvpn.com](mailto:support@fastestvpn.com).
+You can find both values below in the WireGuard configuration file provided by FastestVPN, which you can obtain by asking their support at [support@fastestvpn.com](mailto:support@fastestvpn.com).
 
-- `WIREGUARD_PRIVATE_KEY` is your 32 bytes key in base64 format. It corresponds to the `PrivateKey` field value in the Wireguard configuration file.
-- `WIREGUARD_ADDRESSES` is the IP prefix to assign to the Wireguard interface, corresponding to the `Address` field value in the Wireguard configuration file.
+Alternatively, read it from FastestVPN's account API:
+
+```sh
+curl -H 'Content-Type: application/json; charset=UTF-8' \
+  -X POST https://api.fastestvpn.com/v2/authenticate \
+  -d '{"email":"you@example.com","password":"your_password","dev":1}' \
+  | jq '{private_key: .data.wg.key, address: .data.wg.ip}'
+```
+
+The returned `key` is your `WIREGUARD_PRIVATE_KEY` value, and the returned `ip` is the address part of your `WIREGUARD_ADDRESSES` value.
+
+- `WIREGUARD_PRIVATE_KEY` is your 32 bytes key in base64 format. It corresponds to the `PrivateKey` field value in the WireGuard configuration file.
+- `WIREGUARD_ADDRESSES` is the IP prefix to assign to the WireGuard interface, corresponding to the `Address` field value in the WireGuard configuration file.
 
 ## Optional environment variables
 
 - `SERVER_COUNTRIES`: Comma separated list of countries
 - `SERVER_CITIES`: Comma separated list of cities
-- `SERVER_HOSTNAMES`: Comma separated list of server hostnames
+- `SERVER_HOSTNAMES`: Comma separated list of server hostnames. Beware this is the narrowest filter, so if you set this to a single hostname and this hostname disappears from the Gluetun servers data due to an update, your container will no longer work until this filter is changed. I would suggest avoiding it unless you know this reliability risk.
+- `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
 
 ## Servers
 

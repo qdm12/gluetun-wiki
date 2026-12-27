@@ -1,7 +1,7 @@
 # Profiling
 
 Since Gluetun is written in Go, you can relatively easily profile its performance.
-Note however this does not cover profiling OpenVPN nor Wireguard running in kernelspace.
+Note however this does not cover profiling OpenVPN nor WireGuard running in kernelspace.
 
 In the following, we assume:
 

@@ -6,4 +6,4 @@ There can be various issues regarding the firewall, routing and rules manipulati
 
 Your Kernel might be missing `CONFIG_IP_MULTIPLE_TABLES=y`.
 
-Reported by [mfizz1](https://github.com/mfizz1) [here](https://github.com/qdm12/gluetun/issues/1013#issuecomment-1153895571).
+Reported by [mfizz1](https://github.com/mfizz1) at [`passteque/gluetun#1013`](https://github.com/passteque/gluetun/issues/1013#issuecomment-1153895571).

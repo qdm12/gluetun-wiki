@@ -6,7 +6,7 @@
 
 ### Getting the repository
 
-1. Sign in or register for an account on [Github](https://github.com/)
+1. Sign in or register for an account on [GitHub](https://github.com/)
 1. [Fork Gluetun](https://github.com/qdm12/gluetun/fork) to your account.
 1. Install [Git](https://git-scm.com/downloads)
 1. Clone the repository either with https or ssh:
@@ -76,7 +76,7 @@ go test ./...
 💁 If you are new to Git and commits, you should read:
 
 - [Using Pull Requests](https://help.github.com/articles/about-pull-requests/)
-- [Github blog: write better commits, build better projects](https://github.blog/2022-06-30-write-better-commits-build-better-projects/)
+- [GitHub blog: write better commits, build better projects](https://github.blog/2022-06-30-write-better-commits-build-better-projects/)
 
 To commit changes for example:
 

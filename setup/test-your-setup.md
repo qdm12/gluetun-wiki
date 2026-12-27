@@ -9,7 +9,7 @@ Once your container is up and running, you can test your connection is correct a
 Assuming your container is called `gluetun`, run:
 
 ```sh
-docker run --rm --network=container:gluetun alpine:3.20 sh -c "apk add wget && wget -qO- https://ipinfo.io"
+docker run --rm --network=container:gluetun alpine:3.22 sh -c "apk add wget && wget -qO- https://ipinfo.io"
 ```
 
 in order to obtain the VPN IP address and ensure the connection is working.
@@ -19,5 +19,5 @@ in order to obtain the VPN IP address and ensure the connection is working.
 Ideally, use a computer and connect to `gluetun` using a Shadowsocks client tunneling UDP (for DNS) to test the following:
 
 - Check DNSSEC using [internet.nl/connection](https://www.internet.nl/connection/)
-- Check DNS leaks with [https://www.dnsleaktest.com](https://www.dnsleaktest.com)
-- Some other DNS leaks tests might not work because of [this](https://github.com/qdm12/dns#verify-dns-connection) (*TLDR*: Unbound DNS server is a local caching intermediary)
+- Check DNS leaks with [https://www.dnsleaktest.com](https://www.dnsleaktest.com) or [anonymflow.com/en/tools/dns-leak-test](https://www.anonymflow.com/en/tools/dns-leak-test), which lists each resolver that answered with its country and network, so you can confirm only the upstream provider (for example Cloudflare) answers
+- Some other DNS leaks tests might not work because of [this](https://github.com/qdm12/dns#verify-dns-connection) (*TLDR*: the DNS server is a local caching intermediary)

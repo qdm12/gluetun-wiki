@@ -12,7 +12,7 @@ But if it becomes **broken**, then this page is for you!
 
 [Multiple releases](https://github.com/qdm12/gluetun/releases) are made through time when the image is considered stable.
 
-Each time a Github release is made, an associated Docker image tag is made, for example a `v3.1.0` release produces the image `qmcgaw/gluetun:v3.1.0`.
+Each time a GitHub release is made, an associated Docker image tag is made, for example a `v3.1.0` release produces the image `qmcgaw/gluetun:v3.1.0`.
 
 You can thus use one of these image tags if `:latest` doesn't work for you. Also, don't forget to [create an issue](https://github.com/qdm12/gluetun/issues/new/choose) for it 😉
 
