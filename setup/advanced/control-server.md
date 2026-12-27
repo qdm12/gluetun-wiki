@@ -77,7 +77,7 @@ For the less lazy users, you can do the following, on top of the above as well:
     apikey = "myapikey"
     ```
 
-  You can generate an API key by running `docker run --rm qmcgaw/gluetun genkey` which will ouptut a 22 character [base 58](https://en.wikipedia.org/wiki/Binary-to-text_encoding#Encoding_standards) value which is suitable as an `apikey`.
+  You can generate an API key by running `docker run --rm qmcgaw/gluetun genkey` which will output a 22 character [base 58](https://en.wikipedia.org/wiki/Binary-to-text_encoding#Encoding_standards) value which is suitable as an `apikey`.
 
 ### Security over the internet
 
@@ -96,7 +96,7 @@ The HTTP control server allows to modify the state of OpenVPN or WireGuard.
 ## Port forwarding
 
 - HTTP GET to `/v1/portforward` to obtain the port forwarded such as `{"port":5914}`
-- HTTP PUT to `/v1/portforward` with a body `{"ports": [5914]}` which overrides the exising port forwardings with the provided list of ports, thus also allowing clearing said portforwardings with `{"ports": []}`
+- HTTP PUT to `/v1/portforward` with a body `{"ports": [5914]}` which overrides the existing port forwardings with the provided list of ports, thus also allowing clearing said portforwardings with `{"ports": []}`
 
 ## DNS
 
