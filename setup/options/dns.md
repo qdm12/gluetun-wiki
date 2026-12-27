@@ -6,7 +6,7 @@
 
 | Variable | Default | Choices | Description |
 | --- | --- | --- | --- |
-| `DNS_SERVER` | `on` | `on`, `off` | Activate the built-in DNS server. You should keep it `on` and NOT use the VPN provided DNS servers. |
+| `DNS_SERVER` | `on` | `on`, `off` | Enable or disable the built-in DNS server. You should keep it `on` and NOT use the VPN provided DNS servers. If set to `off`, you must also set `DNS_ADDRESS` to a resolver listening on port `53`, so that name resolution keeps going through the VPN tunnel. |
 | `DNS_UPSTREAM_RESOLVER_TYPE` | `dot` | `dot`, `doh` or `plain` | How to connect to the upstream DNS servers. `dot` means DNS over TLS, `doh` means DNS over HTTPS, `plain` means plain UDP DNS. |
 | `DNS_UPSTREAM_RESOLVERS` | `cloudflare` | `cira family`, `cira private`, `cira protected`, `cleanbrowsing adult`, `cleanbrowsing family`, `cleanbrowsing security`, `cloudflare`, `cloudflare family`, `cloudflare security`, `google`, `libredns`, `opendns`, `quad9`, `quad9 secured`, `quad9 unsecured`, `quadrant` | Comma delimited list of DNS over TLS providers |
 | `DNS_CACHING` | `on` | `on`, `off` | DNS caching |
