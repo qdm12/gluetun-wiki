@@ -11,6 +11,7 @@
 | `VPN_INTERFACE` | `tun0` | Any interface name | Specify a custom network interface name to use |
 | `VPN_UP_COMMAND` | | Shell command | Command to run when the VPN connection goes up. You can use the following template variables if needed: `{{VPN_INTERFACE}}` |
 | `VPN_DOWN_COMMAND` | | Shell command | Command to run when the VPN connection goes down. You can use the following template variables if needed: `{{VPN_INTERFACE}}` |
+| `SERVER_SELECTION_MODE` | `random` | `random` or `ordered` | How the VPN server is picked among the filtered ones: at random, or following the order of the values set in the narrowest server selection filter, for example `SERVER_HOSTNAMES=fr1,vp9` picks `fr1` first |
 
 ⚠️ For `_COMMAND` options:
 
