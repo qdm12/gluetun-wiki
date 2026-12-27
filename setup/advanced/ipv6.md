@@ -70,3 +70,15 @@ If you find something suspect related to IPv6, please create an issue on this re
 Gluetun checks the IPv6 connectivity of your network by dialling the TCP `ip:port` addresses of `IPV6_CHECK_ADDRESSES`, which default to the Cloudflare and Google DNS servers. When none of them can be reached, the default IPv6 route of a WireGuard or AmneziaWG tunnel is replaced with an unreachable route, so that IPv6 connections fail immediately instead of hanging when your provider does not route your IPv6 address.
 
 Set `IPV6_CHECK_ADDRESSES` to addresses you know answer over IPv6 if your provider does route IPv6 but the check fails, and note all the addresses have to be IPv6 addresses.
+
+## IPv6 support level
+
+With the image tag `:latest` and from `:v3.42.0`, the IPv6 support level of the container host is detected at start, based on the IPv6 routes listed by the kernel and, when there is a default IPv6 route, on the `IPV6_CHECK_ADDRESSES` dials. Everything IPv6 depends on it:
+
+| Level | Detected when | Consequences |
+| --- | --- | --- |
+| unsupported | no IPv6 route at all is found | no IPv6 tunnel address, route nor firewall rule is set up, and VPN endpoints resolving to an IPv6 address are not picked |
+| supported | an IPv6 route is found, but no default IPv6 route answers, for example on an IPv4-only network where only the link-local route exists | the tunnel is expected to bring IPv6 connectivity, so the IPv6 tunnel address, routes and firewall rules are set up, while VPN endpoints stay IPv4 only |
+| internet | a default IPv6 route exists and one of `IPV6_CHECK_ADDRESSES` answers through it | IPv6 VPN endpoints are eligible too, on top of the IPv6 tunnel address, routes and firewall rules |
+
+The detection runs while the firewall is being set up, when everything is blocked: an ephemeral rule allows TCP traffic towards each checked address and port, and it is removed as soon as that address has been dialled. The detection can be followed with `LOG_LEVEL=debug`.
