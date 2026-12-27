@@ -12,6 +12,7 @@
 | `VPN_UP_COMMAND` | | Shell command | Command to run when the VPN connection goes up. You can use the following template variables if needed: `{{VPN_INTERFACE}}` |
 | `VPN_DOWN_COMMAND` | | Shell command | Command to run when the VPN connection goes down. You can use the following template variables if needed: `{{VPN_INTERFACE}}` |
 | `SERVER_SELECTION_MODE` | `random` | `random` or `ordered` | How the VPN server is picked among the filtered ones: at random, or following the order of the values set in the narrowest server selection filter, for example `SERVER_HOSTNAMES=fr1,vp9` picks `fr1` first |
+| `ALLOW_API_WITHOUT_VPN` | `off` | `on` or `off` | Allow Gluetun to obtain dynamic information, such as the default ports, from the VPN provider API while the VPN is not connected yet. Only the very restricted routing needed to reach that API is enabled; all the other networking stays blocked until the VPN tunnel is up |
 
 ⚠️ For `_COMMAND` options:
 
