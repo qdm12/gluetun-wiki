@@ -68,6 +68,8 @@ where:
 
 💁 For ProtonVPN, you must set `-proton-email` and `-proton-password` with some Proton credentials.
 If you need paid servers data, you need paid credentials. Otherwise you can use a throwaway free account for this.
+If your account has two-factor authentication enabled, set `-proton-totp-secret` to your TOTP hex secret key (obtained when turning on TOTP in Proton's UI), or `-proton-totp-code` to the 6-digit code shown in your authenticator app.
+If Proton asks for a human verification, the URL to open in a browser is printed in the logs: complete it and the update goes on by itself 20 seconds later.
 
 You can also run this with `docker-compose` using:
 
