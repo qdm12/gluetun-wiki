@@ -115,6 +115,7 @@ kind: Deployment
 spec:
   strategy:
     type: Recreate
+  template:
     spec:
       containers:
         - name: vpn
@@ -140,7 +141,7 @@ If you want Gluetun to be able to access a service running behind a reverse prox
 
 Wildcard domains are not supported in `/etc/hosts`, so a `hostAlias` must be configured for each individual domain.
 
-Note DNS tools such as `nslookup` won't resolve your names defined in `/etc/hosts`, bu the OS and tools using the OS DNS system will, such as `curl` for example.
+Note DNS tools such as `nslookup` won't resolve your names defined in `/etc/hosts`, but the OS and tools using the OS DNS system will, such as `curl` for example.
 
 An example deployment:
 
@@ -150,6 +151,7 @@ kind: Deployment
   # ...
 spec:
   # ...
+  template:
     spec:
       hostAliases:
         - ip: "192.168.13.37"
