@@ -19,6 +19,8 @@
 | `DNS_UNBLOCK_HOSTNAMES` | | i.e. `domain1.com,x.domain2.co.uk` | Comma separated list of domain names to leave unblocked from the filtering |
 | `DNS_UPSTREAM_PLAIN_ADDRESSES` | | Comma separated list of `ip:port` addresses | (Warning: prefer NOT using this)If set, the internal DNS server will forward queries to the addresses specified over plaintext, which requires `DNS_UPSTREAM_RESOLVER_TYPE=plain`. Ideally do NOT use the VPN provider DNS, see why below. If you set this to a private IP address on your Docker bridge network or your LAN, your DNS queries will leak out of the VPN tunnel! |
 | `DNS_SERVER` | `on` | `on`, `off` | Enable or disable the built-in DNS server. If set to `off`, you must also set `DNS_UPSTREAM_RESOLVER_TYPE=plain` and `DNS_UPSTREAM_PLAIN_ADDRESSES` with resolvers listening on port `53`, so that name resolution keeps going through the VPN tunnel. |
+| `DNS_PUBLIC_NAMES_AS_LOCAL` | | Comma separated list of hostnames | Hostnames to resolve as local hostnames even though they are public, for example in split-horizon DNS setups where a public name must be answered by a local resolver. |
+| `DNS_PUBLIC_NAMESERVER_CIDRS_AS_LOCAL` | | Comma separated list of CIDRs | Public nameserver prefixes to consider as local when reading the nameservers from the operating system, for example from `/etc/resolv.conf`. If you run your own DNS server at `55.66.77.88`, set this to `55.66.77.88/32`. Private prefixes are rejected. |
 | `DNS_RESOLVERS_CHECK` | `off` | `on`, `off` | Detect the DNS resolvers used through the VPN tunnel, once the tunnel is up, by sending DNS queries to `ipleak.net`. Note this uses a third party service. |
 
 ## Warning on `DNS_UPSTREAM_PLAIN_ADDRESSES`
