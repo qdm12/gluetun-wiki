@@ -43,7 +43,7 @@ I ran multiple tests using different clients, servers and regions to clarify all
 
   | Nickname | Host OS | Docker | CPU | CPU arch | CPU virtual cores |
   | --- | --- | --- | --- | --- | --- |
-  | `windows` | Windows | Docker desktop on WSL2 | AMD 5900x | `amd64` | `24` |
+  | `windows` | Windows | Docker Desktop on WSL2 | AMD 5900x | `amd64` | `24` |
   | `arch` | Arch Linux | Docker | AMD 2600x | `amd64` | `12` |
 
 - We use `speedtest-cli` to test the bandwidth on all speedtest hosts with:
