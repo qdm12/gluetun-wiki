@@ -28,16 +28,17 @@ There are multiple log messages which indicate the VPN connection is not working
   WARN [vpn] restarting VPN because it failed to pass the healthcheck: startup check: dialing: dial tcp4: lookup cloudflare.com: i/o timeout
   ```
 
-- **Small periodic check** failure: every minute after connection, a small check is performed, with 3 tries of 10s, 20s and 30s timeouts. This check is an ICMP echo (aka ping) to the health target address (defined by `HEALTH_ICMP_TARGET_IPS`) if ICMP is allowed, otherwise a plaintext UDP DNS query. If all these 3 tries fail, the VPN is considered down and is thus restarted internally.
+- **Small periodic check** failure: every minute after connection, a small check is performed, with 10 tries and timeouts of 5s, 5s, 5s, 10s, 10s, 10s, 15s, 15s, 15s and then 30s. This check is an ICMP echo (aka ping) to the health target address (defined by `HEALTH_ICMP_TARGET_IPS`) if ICMP is allowed, otherwise a plaintext UDP DNS query - see `HEALTH_SMALL_CHECK_TYPE`. If all these 10 tries fail, the VPN is considered down and is thus restarted internally.
 
   ```log
   WARN [vpn] restarting VPN because it failed to pass the healthcheck: periodic check: dialing: dial tcp4: lookup cloudflare.com: i/o timeout
   ```
 
-- **Full periodic check** failure: every **5 minutes** after connection, a full check is performed, with 2 retries of 20s and 30s timeouts. This check is a TCP+TLS dial to the health target address (defined by `HEALTH_TARGET_ADDRESSES`). If the 2 tries fail, the VPN is considered down and is thus restarted internally.
+- **Full periodic check** failure: every **5 minutes** after connection, a full check is performed, with 3 tries of 10s, 15s and 30s timeouts. This check is a TCP+TLS dial to the health target address (defined by `HEALTH_TARGET_ADDRESSES`). If all 3 tries fail, the VPN is considered down and is thus restarted internally.
 
   ```log
   WARN [vpn] restarting VPN because it failed to pass the healthcheck: periodic full check: dialing: dial tcp4
+  ```
 
 ## Possible causes
 
@@ -74,10 +75,10 @@ You can access the status of the health of Gluetun through an HTTP health server
 
 The Docker healthcheck is defined in the [Dockerfile](https://github.com/qdm12/gluetun/blob/master/Dockerfile).
 
-As of today (2022-03-30), it is:
+It is:
 
 ```Dockerfile
-HEALTHCHECK --interval=5s --timeout=5s --start-period=10s --retries=1 CMD /gluetun-entrypoint healthcheck
+HEALTHCHECK --interval=5s --timeout=5s --start-period=10s --retries=3 CMD /gluetun-entrypoint healthcheck
 ```
 
 *Note*: this does not apply for example to Kubernetes, which does not run the healthcheck defined in the image by default.
@@ -92,8 +93,7 @@ The response can either be:
 
 The ephemeral Gluetun instance will then exit with code `0` if the long running instance is healthy, and with code `1` otherwise.
 
-This healthcheck starts after 10 seconds, runs every 5 seconds, times out after 5 seconds, and fails after 1 failure.
-This is as such to show the container as unhealthy as soon as possible.
+This healthcheck starts after 10 seconds, runs every 5 seconds, times out after 5 seconds, and marks the container as unhealthy after 3 failures.
 
 You can change these values as well as the healthcheck command. For example:
 
