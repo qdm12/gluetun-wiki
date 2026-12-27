@@ -74,9 +74,9 @@ grep PrivateKey proton.conf
 - `PORT_FORWARD_ONLY`: Filter only port-forwarding enabled (aka *p2p*) servers by setting it to `on`. It defaults to `off`.
 - `OPENVPN_ENDPOINT_PORT`: Custom OpenVPN server endpoint port to use
   - For TCP: `443`, `5995` or `8443`
-  - For UDP: `80`, `443`, `1194`, `4569`, `5060`
+  - For UDP: `80`, `443`, `1194`, `4569`, `5060` or `51820`
   - Defaults are `1194` for UDP and `443` for TCP
-- `VPN_PORT_FORWARDING`: defaults to `off` and can be set to `on`to enable port forwarding on the VPN server.
+- `VPN_PORT_FORWARDING`: defaults to `off` and can be set to `on` to enable port forwarding on the VPN server.
 - `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
 
 ## VPN server port forwarding
