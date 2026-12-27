@@ -132,7 +132,6 @@ In our OpenVPN-TCP unsupported example mentioned above, you should then modify t
 // Validate TCP
 if *o.TCP && helpers.IsOneOf(vpnProvider,
   providers.Ipvanish,
-  providers.Perfectprivacy,
   providers.Privado,
   providers.VPNUnlimited,
   providers.Vyprvpn,
