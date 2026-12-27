@@ -15,7 +15,6 @@
 | `DNS_REBINDING_PROTECTION_EXEMPT_HOSTNAMES` | | Comma separated list of public domain names | Public domain names to exclude from DNS rebinding protection. Parent domains such as `*.example.com` are allowed; the wildcard must appear only at the start. |
 | `DNS_UPDATE_PERIOD` | `24h` | i.e. `0`, `30s`, `5m`, `24h` | Period to update block lists and restart the DNS server. Set to `0` to deactivate updates |
 | `BLOCK_MALICIOUS` | `on` | `on`, `off` | Block malicious hostnames and IPs |
-| `BLOCK_SURVEILLANCE` | `off` | `on`, `off` | Block surveillance hostnames and IPs |
 | `BLOCK_ADS` | `off` | `on`, `off` | Block ads hostnames and IPs |
 | `DNS_UNBLOCK_HOSTNAMES` | | i.e. `domain1.com,x.domain2.co.uk` | Comma separated list of domain names to leave unblocked from the filtering |
 | `DNS_UPSTREAM_PLAIN_ADDRESSES` | | Comma separated list of `ip:port` addresses | (Warning: prefer NOT using this)If set, the internal DNS server will forward queries to the addresses specified over plaintext, which requires `DNS_UPSTREAM_RESOLVER_TYPE=plain`. Ideally do NOT use the VPN provider DNS, see why below. If you set this to a private IP address on your Docker bridge network or your LAN, your DNS queries will leak out of the VPN tunnel! |
