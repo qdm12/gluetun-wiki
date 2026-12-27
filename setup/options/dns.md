@@ -19,6 +19,7 @@
 | `BLOCK_ADS` | `off` | `on`, `off` | Block ads hostnames and IPs |
 | `DNS_UNBLOCK_HOSTNAMES` | | i.e. `domain1.com,x.domain2.co.uk` | Comma separated list of domain names to leave unblocked from the filtering |
 | `DNS_UPSTREAM_PLAIN_ADDRESSES` | | Comma separated list of `ip:port` addresses | (Warning: prefer NOT using this)If set, the internal DNS server will forward queries to the addresses specified over plaintext. Ideally do NOT use the VPN provider DNS, see why below. If you set this to a private IP address on your Docker bridge network or your LAN, your DNS queries will leak out of the VPN tunnel! |
+| `DNS_SERVER` | `on` | `on`, `off` | Enable or disable the built-in DNS server. If set to `off`, you must also set `DNS_UPSTREAM_RESOLVER_TYPE=plain` and `DNS_UPSTREAM_PLAIN_ADDRESSES` with resolvers listening on port `53`, so that name resolution keeps going through the VPN tunnel. |
 
 ## Warning on `DNS_UPSTREAM_PLAIN_ADDRESSES`
 
