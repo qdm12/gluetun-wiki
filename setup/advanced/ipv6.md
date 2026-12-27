@@ -64,3 +64,9 @@ If you find something suspect related to IPv6, please create an issue on this re
         ```
 
        And this should show the IPv6 address of the VPN server.
+
+## IPv6 connectivity check
+
+Gluetun checks the IPv6 connectivity of your network by dialling the TCP `ip:port` addresses of `IPV6_CHECK_ADDRESSES`, which default to the Cloudflare and Google DNS servers. When none of them can be reached, the default IPv6 route of a WireGuard or AmneziaWG tunnel is replaced with an unreachable route, so that IPv6 connections fail immediately instead of hanging when your provider does not route your IPv6 address.
+
+Set `IPV6_CHECK_ADDRESSES` to addresses you know answer over IPv6 if your provider does route IPv6 but the check fails, and note all the addresses have to be IPv6 addresses.
