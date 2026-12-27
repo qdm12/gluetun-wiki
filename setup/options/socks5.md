@@ -10,3 +10,4 @@ The following environment variables are all optional.
 | `SOCKS5_LISTENING_ADDRESS` | `:1080` | Listening address | Internal listening address for SOCKS5 |
 | `SOCKS5_USER` | | | Username to use to connect to the SOCKS5 proxy, must be set with `SOCKS5_PASSWORD` |
 | `SOCKS5_PASSWORD` | | | Password to use to connect to the SOCKS5 proxy, must be set with `SOCKS5_USER` |
+| `SOCKS5_ALLOWED_CIDRS` | | Comma separated list of CIDRs, for example `192.168.1.2/32,10.0.0.0/8` | Client networks allowed to use the SOCKS5 proxy. When left unset, every client IP address is allowed |
