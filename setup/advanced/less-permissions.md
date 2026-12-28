@@ -13,7 +13,7 @@ It can otherwise run with all other capabilities dropped, `no-new-privileges`, a
 - With a read-only root filesystem:
   - Set `STORAGE_SERVERS_ENABLED=no` so Gluetun does not write to `/gluetun/servers`, or mount a writable volume at `/gluetun/servers`.
   - Gluetun rewrites `/etc/resolv.conf` to point to its internal DNS server on `127.0.0.1`. If `/etc/resolv.conf` is read-only, either make it writable or configure it with `nameserver 127.0.0.1` beforehand, so Gluetun does not need to modify it.
-  - For OpenVPN, Gluetun adds a user entry to `/etc/passwd` when needed. If `/etc/passwd` is read-only and does not contain the user, Gluetun logs a warning and runs OpenVPN as root. WireGuard and AmneziaWG do not write to `/etc/passwd`.
+  - For OpenVPN, Gluetun adds a user entry to `/etc/passwd` when needed. If `/etc/passwd` is read-only or cannot be written and does not contain the user, Gluetun logs a warning and runs OpenVPN as root. WireGuard and AmneziaWG do not write to `/etc/passwd`.
 - Set `PUID=0` and `PGID=0` inside the container so files written by the root process do not need an ownership change. On rootless Podman this is still an unprivileged host user because of the user namespace, and it lets you drop `CAP_CHOWN`.
 - Gluetun normally listens on port `53` for its internal DNS server. If it cannot bind port `53` due to a permission error, it listens on a random unprivileged port and redirects port `53` to it with the firewall, so no `CAP_NET_BIND_SERVICE` or sysctl is required while the firewall is enabled. If you disable the firewall, either keep `CAP_NET_BIND_SERVICE` or set the `net.ipv4.ip_unprivileged_port_start=53` sysctl.
 
