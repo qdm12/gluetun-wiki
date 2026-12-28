@@ -1,5 +1,7 @@
 # Kubernetes
 
+💡 To run Gluetun with a read-only root filesystem and only the `NET_ADMIN` capability, see [Running with fewer permissions](less-permissions.md).
+
 ## Common errors
 
 ### `adding IPv6 rule: ...: file exists`
