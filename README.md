@@ -24,9 +24,10 @@
 
 | Gluetun image tag | Corresponding wiki |
 | --- | --- |
-| `:latest` | [`main` branch](https://github.com/qdm12/gluetun-wiki) |
+| `:latest` | [`latest` branch](https://github.com/qdm12/gluetun-wiki/tree/latest) |
+| `:v3` | [`v3` branch](https://github.com/qdm12/gluetun-wiki/tree/v3) (last stable release) |
 | `:v3.39` | [`v3.39` branch](https://github.com/qdm12/gluetun-wiki/tree/v3.39) |
 | `:v3.38` | [`v3.38` branch](https://github.com/qdm12/gluetun-wiki/tree/v3.38) |
 | `:v3.35` | [`v3.35` branch](https://github.com/qdm12/gluetun-wiki/tree/v3.35) |
 
-The Wiki aims to mirror the release tags of Gluetun, with one Wiki branch per Gluetun minor version.
+The Wiki aims to mirror the release tags of Gluetun, with one Wiki branch per Gluetun minor version. The `v3` branch always points to the last stable release.
