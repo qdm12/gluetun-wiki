@@ -7,7 +7,7 @@ body:
     id: url
     attributes:
       label: "URL to the Wiki page"
-      placeholder: "https://github.com/qdm12/gluetun-wiki/blob/main/README.md"
+      placeholder: "https://github.com/qdm12/gluetun-wiki/blob/latest/README.md"
     validations:
       required: true
   - type: textarea
