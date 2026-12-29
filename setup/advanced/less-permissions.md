@@ -116,3 +116,10 @@ Keeping `/etc/resolv.conf` writable (for example by bind-mounting a writable fil
 If `/etc/resolv.conf` must stay read-only, configure it with `nameserver 127.0.0.1` beforehand, as `dnsConfig` does above. Gluetun then skips rewriting it, but cannot capture the cluster DNS server, so local and cluster names will not resolve through Gluetun.
 
 See also the [Kubernetes page](kubernetes.md) for more.
+
+## Seccomp
+
+Container runtimes already apply their default seccomp profile, which works with Gluetun. For a stricter default-deny allowlist, use the [Gluetun seccomp profile](https://github.com/passteque/gluetun/blob/master/seccomp.json) ([raw file](https://raw.githubusercontent.com/passteque/gluetun/master/seccomp.json)):
+
+- Podman/Docker: `--security-opt seccomp=/path/to/seccomp.json`, or `SeccompProfile=/path/to/seccomp.json` in a Quadlet unit.
+- Kubernetes: set `seccompProfile.type: Localhost` and `seccompProfile.localhostProfile` to the profile path relative to the kubelet seccomp root. The example above uses `RuntimeDefault`.
