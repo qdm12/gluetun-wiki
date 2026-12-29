@@ -9,6 +9,7 @@ It can otherwise run with all other capabilities dropped, `no-new-privileges`, a
   The `NET_RAW` capability is only needed if you use ICMP health checks, path MTU discovery, or NAT-PMP on a kernel before version 5.7; Gluetun falls back to DNS health checks when ICMP is not permitted.
 - Provide `/dev/net/tun`, for example with `--device /dev/net/tun` on Podman or a `CharDevice` host path volume on Kubernetes.
 - Mount a writable directory at `/tmp/gluetun`, since Gluetun writes its runtime files to `/tmp/gluetun`.
+- When using the userspace WireGuard implementation, mount a writable directory at `/run` (for example an `emptyDir` in Kubernetes), since WireGuard creates its UAPI socket under `/run/wireguard`.
 - With a read-only root filesystem:
   - Gluetun logs a warning if it cannot write to `/gluetun/servers`; set `STORAGE_SERVERS_ENABLED=no` to disable it, or mount a writable volume at `/gluetun/servers`.
   - Gluetun rewrites `/etc/resolv.conf` to point to (usually) its own DNS server (127.0.0.1) or the plaintext DNS addresses configured. If `/etc/resolv.conf` is read-only, configure it with the desired nameservers (usually `nameserver 127.0.0.1`) before Gluetun starts, so Gluetun parses it and understands there is nothing to write.
@@ -97,12 +98,16 @@ spec:
       volumeMounts:
         - name: tmp
           mountPath: /tmp/gluetun
+        - name: run
+          mountPath: /run
         - name: tun
           mountPath: /dev/net/tun
   volumes:
     - name: tmp
       emptyDir:
         medium: Memory
+    - name: run
+      emptyDir: {}
     - name: tun
       hostPath:
         path: /dev/net/tun
