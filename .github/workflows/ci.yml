@@ -5,7 +5,7 @@ on:
       - published
   push:
     branches:
-      - main
+      - latest
   pull_request:
 
 jobs:
