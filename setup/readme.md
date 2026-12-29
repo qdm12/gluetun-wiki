@@ -15,8 +15,8 @@ Other setup pages are available in this directory, notably:
 - [Connect a LAN device to Gluetun](connect-a-lan-device-to-gluetun.md)
 - [Port mapping](port-mapping.md)
 - [Docker image tags](docker-image-tags.md)
-- [Running with fewer permissions](advanced/less-permissions.md)
 - [Servers listing and updating](servers.md)
 - [WireGuard](wireguard.md)
+- [More advanced setups](advanced)
 
 🐛 Found a bug in the Wiki?! [Please create an issue](https://github.com/qdm12/gluetun-wiki/issues/new)
