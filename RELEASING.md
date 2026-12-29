@@ -2,12 +2,12 @@
 
 ## Steps right before a new feature release
 
-1. Update the last release branch (i.e. `v3.41`) with the last fixes applicable to it from the `main` branch
-1. On the `main` branch, update the versioning table of the top level README.md to include the new release branch (i.e. `v3.42`)
-1. Create a new release branch (i.e. `v3.42`) from the `main` branch, for example:
+1. Update the last release branch (i.e. `v3.41`) with the last fixes applicable to it from the `latest` branch
+1. On the `latest` branch, update the versioning table of the top level README.md to include the new release branch (i.e. `v3.42`)
+1. Create a new release branch (i.e. `v3.42`) from the `latest` branch, for example:
 
     ```bash
-    git switch -c v3.42 main
+    git switch -c v3.42 latest
     git push -u origin v3.42
     ```
 
