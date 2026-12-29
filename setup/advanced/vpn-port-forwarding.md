@@ -10,7 +10,6 @@ VPN server side port forwarding is implemented natively into Gluetun for the fol
 
 - **Private Internet Access**, [more information](../providers/private-internet-access.md)
 - **ProtonVPN**, [more information](../providers/protonvpn.md)
-- **Perfect Privacy**, [more information](../providers/perfect-privacy.md)
 - **PrivateVPN**, [more information](../providers/privatevpn.md)
 
 You can enable it with `VPN_PORT_FORWARDING=on`.

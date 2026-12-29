@@ -74,10 +74,13 @@ grep PrivateKey proton.conf
 - `PORT_FORWARD_ONLY`: Filter only port-forwarding enabled (aka *p2p*) servers by setting it to `on`. It defaults to `off`.
 - `OPENVPN_ENDPOINT_PORT`: Custom OpenVPN server endpoint port to use
   - For TCP: `443`, `5995` or `8443`
-  - For UDP: `80`, `443`, `1194`, `4569`, `5060`
+  - For UDP: `80`, `443`, `1194`, `4569`, `5060` or `51820`
   - Defaults are `1194` for UDP and `443` for TCP
-- `VPN_PORT_FORWARDING`: defaults to `off` and can be set to `on`to enable port forwarding on the VPN server.
+- `VPN_PORT_FORWARDING`: defaults to `off` and can be set to `on` to enable port forwarding on the VPN server.
 - `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
+- `UPDATER_PROTONVPN_EMAIL`: Your Proton email. If you need paid servers data, you must use a paid account. Otherwise I recommend creating a free throwaway account for this.
+- `UPDATER_PROTONVPN_PASSWORD`: Your Proton password. If you need paid servers data, you must use a paid account. Otherwise I recommend creating a free throwaway account for this.
+- `UPDATER_PROTONVPN_TOTP_SECRET`: If your account uses 2FA TOTP, set this to your TOTP hex secret key, obtained through the Proton web ui when turning on 2FA TOTP. Gluetun then generates a code for every servers data update. Alternatively, [update with the command line](../servers.md#update-using-the-command-line) and pass `-proton-totp-code=123456` from your authenticator app, to avoid exposing your TOTP secret key. If your account requires human verification instead, the URL to complete is printed in the logs.
 
 ## VPN server port forwarding
 

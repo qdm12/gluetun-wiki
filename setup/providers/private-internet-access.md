@@ -40,8 +40,7 @@ services:
 - `SERVER_NAMES`: Comma separated list of server names
 - `SERVER_HOSTNAMES`: Comma separated list of server hostnames. Beware this is the narrowest filter, so if you set this to a single hostname and this hostname disappears from the Gluetun servers data due to an update, your container will no longer work until this filter is changed. I would suggest avoiding it unless you know this reliability risk.
 - `PORT_FORWARD_ONLY`: Set to `true` to select servers with port forwarding only
-- `PRIVATE_INTERNET_ACCESS_OPENVPN_ENCRYPTION_PRESET`: Encryption preset, defaulting to `strong`, which can be set to `normal` or `strong`.
-- `OPENVPN_ENDPOINT_PORT`: Custom OpenVPN server endpoint port
+- `OPENVPN_ENDPOINT_PORT`: Custom OpenVPN server endpoint port. It defaults to `8080` over UDP and `8443` over TCP. Allowed values are `53`, `123`, `853`, `1194`, `1197`, `1198`, `8080` and `9201` over UDP, and `80`, `110`, `443`, `501`, `502`, `853` and `8443` over TCP.
 - `VPN_PORT_FORWARDING`: defaults to `off` and can be set to `on` to enable port forwarding on the VPN server
 - `OPENVPN_PROTOCOL`: `udp` or `tcp`, defaults to `udp`
 

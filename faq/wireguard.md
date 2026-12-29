@@ -19,8 +19,8 @@ WireGuard is often known as *so much faster* than OpenVPN. Let's find out!
 
 | Host OS | CPU | CPU arch | CPU cores | Protocol | Download Mbps | Upload Mbps | WireGuard download increase | WireGuard upload increase |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Windows with Docker desktop on WSL2 | AMD 5900x | `amd64` | `12` | OpenVPN | `299.24` | `463.69` | | |
-| Windows with Docker desktop on WSL2 | AMD 5900x | `amd64` | `12` | WireGuard | `298.55` | `493.49` | -0.23% | +5% |
+| Windows with Docker Desktop on WSL2 | AMD 5900x | `amd64` | `12` | OpenVPN | `299.24` | `463.69` | | |
+| Windows with Docker Desktop on WSL2 | AMD 5900x | `amd64` | `12` | WireGuard | `298.55` | `493.49` | -0.23% | +5% |
 | Arch Linux | AMD 2600x | `amd64` | `6` | OpenVPN | `645.91` | `481.25` | | |
 | Arch Linux | AMD 2600x | `amd64` | `6` | WireGuard | `673.37` | `561.28` | +4.2% | +16.6% |
 | Raspbian (32 bit) | Raspberry Pi 4 A72 | `arm64` | `4` | OpenVPN | `50` | `10` | | |
@@ -28,7 +28,7 @@ WireGuard is often known as *so much faster* than OpenVPN. Let's find out!
 
 Conclusions:
 
-- Docker desktop on Windows sucks network performance wise 😆
+- Docker Desktop on Windows sucks network performance wise 😆
 - On the usual amd64 CPUs, WireGuard is only 4.2% faster than OpenVPN (comparing the 2 maximum bandwidths `645.91` and `673.37`)
 - On low power devices such as Raspberry Pis, the performance jump is more significant, with a 14% download bandwidth increase over OpenVPN (tested by [@granroth](https://github.com/granroth))
 

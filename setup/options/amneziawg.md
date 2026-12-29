@@ -25,7 +25,14 @@ The following environment variables all need to be specified:
 | `AMNEZIAWG_PRESHARED_KEY` | | Base64 pre-shared key | Amneziawg pre-shared key |
 | `AMNEZIAWG_ALLOWED_IPS` | `0.0.0.0/0,::/0` | CSV of IP address ranges | Amneziawg peer allowed ips |
 | `AMNEZIAWG_MTU` | | Any positive value generally up to `1440`, probably lower with Amneziawg | Amneziawg MTU |
-| `AMNEZIAWG_PERSISTENT_KEEPALIVE_INTERVAL` | | Any duration, for example `25s` | Amneziawg persistent keepalive interval |
+| `AMNEZIAWG_PERSISTENT_KEEPALIVE_INTERVAL` | none | `n` or range `n-m`, in seconds, or a duration such as `25s` (deprecated format) | Interval between persistent keepalive packets, picked from the range. An empty value disables persistent keepalive packets |
+| `AMNEZIAWG_KEEPALIVE_TIMEOUT` | `10` | `n` or range `n-m`, in seconds | How long an idle tunnel waits before sending an empty authenticated packet, to keep stateful network equipment mappings alive |
+| `AMNEZIAWG_REKEY_AFTER_TIME` | `120` | `n` or range `n-m`, in seconds | How long a session key pair is used for, before initiating a new handshake to rotate it |
+| `AMNEZIAWG_REKEY_TIMEOUT` | `5` | `n` or range `n-m`, in seconds | How long to wait for a handshake response, before retransmitting the handshake initiation |
+| `AMNEZIAWG_REJECT_AFTER_TIME` | `180` | `n` or range `n-m`, in seconds | How long after the last authenticated packet received, that all key material is zeroed out so any packet from before is rejected |
+| `AMNEZIAWG_MAX_HANDSHAKE_ATTEMPTS` | `18` | `n` or range `n-m` | Amount of handshake retransmissions before giving up on a handshake. Each retransmission sends the AmneziaWG signature and junk packets, followed by the WireGuard initiation |
+| `AMNEZIAWG_HEADER_PROTECTION_KEY` | | 32-byte key, base64 or hexadecimal encoded | Encrypts the low-entropy fields of message headers, so traffic does not look like WireGuard. The key is shared with the server. Once set, each of `AMNEZIAWG_S1` to `AMNEZIAWG_S4` is used as the cipher nonce and must be at least `12` |
+| `AMNEZIAWG_CONTENT_PADDING_ADDITION` | none | `n` or range `n-m` | Random extra bytes appended to the encrypted payload of sent packets, on top of the padding making it a multiple of 16 bytes, to vary packet sizes |
 | `AMNEZIAWG_JC` | `0` | Any positive integer | Number of junk packets following I1-I5 and sent before the actual handshake initiation |
 | `AMNEZIAWG_JMIN` | `0` | Any positive integer and must be less than or equal to `AMNEZIAWG_JMAX` | Minimum size in bytes of the random junk data prefixed to the handshake packet |
 | `AMNEZIAWG_JMAX` | `0` | Any positive integer and must be greater than or equal to `AMNEZIAWG_JMIN` | Maximum size in bytes of the random junk data prefixed to the handshake packet |
@@ -42,7 +49,8 @@ The following environment variables all need to be specified:
 | `AMNEZIAWG_I3` | | | See [custom signature packets](https://github.com/amnezia-vpn/amneziawg-go?tab=readme-ov-file#custom-signature-packets) |
 | `AMNEZIAWG_I4` | | | See [custom signature packets](https://github.com/amnezia-vpn/amneziawg-go?tab=readme-ov-file#custom-signature-packets) |
 | `AMNEZIAWG_I5` | | | See [custom signature packets](https://github.com/amnezia-vpn/amneziawg-go?tab=readme-ov-file#custom-signature-packets) |
-
+| `AMNEZIAWG_RANDOM_TRAILERS` | `off` | `on` or `off` | Add random trailers to packets |
+| `AMNEZIAWG_DISABLE_COOKIES` | `off` | `on` or `off` | Disable cookie reply packets |
 Additional notes:
 
 - Be careful with "high numbers" for these parameters, this can cause out of memory crashes, or fragment packets because they would be too large to fit within the VPN link MTU, which would make them more identifiable and less performant.

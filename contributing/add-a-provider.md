@@ -139,14 +139,13 @@ In our OpenVPN-TCP unsupported example mentioned above, you should then modify t
 
 ```go
 // Validate TCP
-if *o.TCP && helpers.IsOneOf(vpnProvider,
-  providers.Ipvanish,
-  providers.Perfectprivacy,
-  providers.VPNUnlimited,
-  providers.Vyprvpn,
+if o.Protocol == constants.TCP && helpers.IsOneOf(
+	vpnProvider,
+	providers.Giganews,
+	providers.Ipvanish,
+	providers.Vyprvpn,
 ) {
-  return fmt.Errorf("%w: for VPN service provider %s",
-    ErrOpenVPNTCPNotSupported, vpnProvider)
+	return fmt.Errorf("TCP protocol is not supported: for VPN service provider %s", vpnProvider)
 }
 ```
 

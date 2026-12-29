@@ -33,8 +33,7 @@
 
 | Gluetun release tag | Corresponding wiki |
 | --- | --- |
-| `:latest` | [`latest` branch](https://github.com/qdm12/gluetun-wiki/tree/latest) |
-| Latest stable release (`:v3`) | [`main` (default) branch](https://github.com/qdm12/gluetun-wiki) |
+| `:latest` | [`main` branch](https://github.com/qdm12/gluetun-wiki) |
 | `:v3.41` | [`v3.41.0` tag](https://github.com/qdm12/gluetun-wiki/tree/v3.41.0) |
 | `:v3.40.2` | [`v3.40.2` tag](https://github.com/qdm12/gluetun-wiki/tree/v3.40.2) |
 | `:v3.40.1` | [`v3.40.1` tag](https://github.com/qdm12/gluetun-wiki/tree/v3.40.1) |
