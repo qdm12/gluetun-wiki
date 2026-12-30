@@ -6,8 +6,9 @@ Guidance for AI agents working on this repository.
 
 The Markdown source of the [Gluetun wiki](https://github.com/qdm12/gluetun-wiki).
 
-The `main` branch documents the `:latest` image, which Gluetun builds from its `master` branch.
+The `latest` branch documents the `:latest` image, which Gluetun builds from its `master` branch.
 The release branches `v3.41`, `v3.40`, and so on document the matching Gluetun releases, and they are the backport targets.
+The `v3` branch always points to the last stable release branch, and `latest` is the default branch.
 
 ## Check a fact in the Gluetun source
 
@@ -28,9 +29,9 @@ Titles are `type(scope): summary`, in the imperative mood, in lower case, and wi
 - `feat`:
   - something Gluetun gained after the last stable release of Gluetun (i.e. `v3.41.0`), that is only in `master` and therefore only in the `:latest` image.
   - some new documentation that applies to both the last release of Gluetun and the `master` branch.
-  - as the last commit description bullet point, it should be mentioned to which wiki branches this commit applies (i.e. `main`, `v3.41`, etc. - max up to two release branches)
+  - as the last commit description bullet point, it should be mentioned to which wiki branches this commit applies (i.e. `latest`, `v3.41`, etc. - max up to two release branches)
 - `fix`: wiki content which is wrong, missing, or outdated with respect to Gluetun. Removing a provider or an option which no longer exists is a `fix` as well.
-  - as the last commit description bullet point, it should be mentioned to which wiki branches this commit applies (i.e. `main`, `v3.41`, etc. - max up to two release branches)
+  - as the last commit description bullet point, it should be mentioned to which wiki branches this commit applies (i.e. `latest`, `v3.41`, etc. - max up to two release branches)
 - `chore`: maintenance, such as tooling, lint, or this file.
 - No `docs` type: the whole repository is documentation, so a documentation change is either a `fix` or a `feat`.
 

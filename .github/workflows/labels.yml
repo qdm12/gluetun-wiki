@@ -1,7 +1,7 @@
 name: labels
 on:
   push:
-    branches: [main]
+    branches: [latest]
     paths:
       - .github/labels.yml
       - .github/workflows/labels.yml
