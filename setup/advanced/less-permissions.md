@@ -133,7 +133,7 @@ The following capability-gated or rare fallback paths are intentionally not allo
 
 Netlink sockets are allowed except for audit netlink sockets (`socket(AF_NETLINK, *, NETLINK_AUDIT)`), which access the kernel audit subsystem; `NETLINK_ROUTE` and `NETLINK_NETFILTER` remain available for interface, routing and firewall management.
 
-The optional pprof server (`PPROF_ENABLED=on`) is not covered by the runtime tests; profiling endpoints may require additional syscalls and fail with `ENOSYS`.
+The optional pprof server (`PPROF_ENABLED=on`) works under this profile: all its endpoints (`/debug/pprof/`, `cmdline`, `profile`, `symbol`, `trace`, `allocs`, `block`, `goroutine`, `heap`, `mutex` and `threadcreate`) were tested on amd64 with the profile, including CPU and execution-trace profiling.
 
 Custom commands configured with `VPN_COMMAND_UP` / `VPN_COMMAND_DOWN`, port-forwarding commands or `/iptables/post-rules.txt` run under the same seccomp filter.
 Commands that require the excluded syscalls will fail with `ENOSYS`.
