@@ -128,3 +128,52 @@ Container runtimes already apply their default seccomp profile, which works with
 
 - Podman/Docker: `--security-opt seccomp=/path/to/seccomp.json`, or `SeccompProfile=/path/to/seccomp.json` in a Quadlet unit.
 - Kubernetes: set `seccompProfile.type: Localhost` and `seccompProfile.localhostProfile` to the profile path relative to the kubelet seccomp root. The example above uses `RuntimeDefault`.
+
+### Excluded syscalls
+
+The profile uses `SCMP_ACT_ERRNO` with `ENOSYS`, so any syscall not in the
+allowlist is denied. Normal Gluetun operation (firewall setup, DNS, HTTP/SOCKS
+proxies, health checks, and userspace or already-loaded kernel WireGuard) works
+under the profile. The following capability-gated or rare fallback paths are
+intentionally not allowed:
+
+- **Kernel module auto-loading (`CAP_SYS_MODULE`)**: `init_module`,
+  `finit_module`, `delete_module`, `query_module`. Gluetun tries to load
+  `wireguard` and `nf_conntrack_netlink` when not already available, but with
+  the profile it falls back to checking `/proc/config.gz`. Use built-in or
+  preloaded kernel modules, or userspace WireGuard.
+- **Creating `/dev/net/tun` (`CAP_MKNOD`)**: `mknod`, `mknodat`. Pass the device
+  into the container instead (`--device /dev/net/tun` on Podman/Docker or a
+  `hostPath` `CharDevice` volume on Kubernetes).
+- **Mounts, namespaces and chroot**: `mount`, `umount`, `umount2`,
+  `pivot_root`, `chroot`, `unshare`, `setns`, `mount_setattr`, `move_mount`,
+  `open_tree`, `fsopen`, `fsconfig`, `fsmount`, `fspick`.
+- **Host, time and audit administration**: `sethostname`, `setdomainname`,
+  `settimeofday`, `stime`, `clock_settime`, `clock_settime64`, `clock_adjtime`,
+  `adjtimex`, `reboot`, `kexec_load`, `kexec_file_load`, `swapon`, `swapoff`,
+  `syslog`, `acct`, `quotactl`, `quotactl_fd`, `ioperm`, `iopl`, `vhangup`,
+  `seccomp`.
+- **Tracing, process control and kernel instrumentation**: `ptrace`,
+  `process_vm_readv`, `process_vm_writev`, `process_madvise`, `process_mrelease`,
+  `kcmp`, `pidfd_getfd`, `bpf`, `perf_event_open`, `userfaultfd`, `keyctl`.
+- **io_uring**: `io_uring_setup`, `io_uring_enter`, `io_uring_register`.
+- **SysV/POSIX IPC and mqueues**: `ipc`, `msg*`, `sem*`, `shm*`, `mq_*`.
+- **xattrs, memory locking and other optional interfaces**: the xattr family,
+  `mlock*`, `munlock*`, `mbind`, `get_mempolicy`, `set_mempolicy`, `mincore`,
+  `msync`, `readahead`, `pkey_*`, `memfd_secret`, `landlock_*`, `fanotify_*`,
+  `name_to_handle_at`, `open_by_handle_at`, `lookup_dcookie`,
+  `remap_file_pages`.
+- **Legacy/unused compatibility calls**: `personality`, `capget`, `accept`,
+  `creat`, `fallocate`, `get_robust_list`, `getcpu`, `inotify_init`, `mkdir`,
+  `readlink`, `setfsgid`, `setfsuid`, `sigprocmask`, `signalfd`, `signalfd4`,
+  `signal`, `sync`, `syncfs`, `sync_file_range`, `timer_*`, `timerfd_*`,
+  `ioprio_get`, `ioprio_set`, `alarm`, and architecture-specific aliases.
+
+Netlink sockets are allowed except for `socket(AF_NETLINK, *, NETLINK_AUDIT)`;
+`NETLINK_ROUTE` and `NETLINK_NETFILTER` remain available.
+
+Custom commands configured with `VPN_COMMAND_UP` / `VPN_COMMAND_DOWN`,
+port-forwarding commands or `/iptables/post-rules.txt` run under the same
+seccomp filter. Commands that require the excluded syscalls will fail with
+`ENOSYS`; use the container runtime's default seccomp profile instead if you
+need those operations.
