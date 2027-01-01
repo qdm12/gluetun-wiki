@@ -6,7 +6,8 @@ It can otherwise run with all other capabilities dropped, `no-new-privileges`, a
 ## Common requirements
 
 - Keep only the `NET_ADMIN` capability and drop all the others.
-  The `NET_RAW` capability is only needed if you use ICMP health checks, path MTU discovery, or NAT-PMP on a kernel before version 5.7; Gluetun falls back to DNS health checks when ICMP is not permitted.
+  The `NET_RAW` capability is needed for ICMP health checks and ICMP path MTU discovery, and for NAT-PMP on kernels before version 5.7.
+  Without `NET_RAW`, health checks fall back to DNS and path MTU discovery falls back to TCP.
 - Provide `/dev/net/tun`, for example with `--device /dev/net/tun` on Podman or a `CharDevice` host path volume on Kubernetes.
 - Mount a writable directory at `/tmp/gluetun`, since Gluetun writes its runtime files to `/tmp/gluetun`.
 - When using the userspace WireGuard implementation, mount a writable directory at `/run` (for example an `emptyDir` in Kubernetes), since WireGuard creates its UAPI socket under `/run/wireguard`.
@@ -14,7 +15,8 @@ It can otherwise run with all other capabilities dropped, `no-new-privileges`, a
   - Gluetun logs a warning if it cannot write to `/gluetun/servers`; set `STORAGE_SERVERS_ENABLED=no` to disable it, or mount a writable volume at `/gluetun/servers`.
   - Gluetun rewrites `/etc/resolv.conf` to point to (usually) its own DNS server (127.0.0.1) or the plaintext DNS addresses configured.
     If `/etc/resolv.conf` is read-only, configure it with the desired nameservers (usually `nameserver 127.0.0.1`) before Gluetun starts, so Gluetun parses it and understands there is nothing to write.
-  - For OpenVPN, Gluetun adds a `nonrootuser` (uid/gid 1000) entry to `/etc/passwd` if it does not exist already.
+  - For OpenVPN, Gluetun adds a `nonrootuser` entry with the configured `PUID`/`PGID` (1000 by default) to `/etc/passwd` if it does not exist already.
+    If a user with that UID already exists, Gluetun reuses its username.
     If `/etc/passwd` is read-only and does not contain the user, Gluetun logs a warning and runs OpenVPN as root.
 - Set `PUID=0` and `PGID=0` to avoid `/etc/passwd` writes and needing `CAP_CHOWN` for status files.
 - With `CAP_CHOWN` dropped, Gluetun cannot change the ownership of its status files; they remain owned by (container) `root:root` and Gluetun logs a warning.
