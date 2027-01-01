@@ -12,11 +12,16 @@ It can otherwise run with all other capabilities dropped, `no-new-privileges`, a
 - When using the userspace WireGuard implementation, mount a writable directory at `/run` (for example an `emptyDir` in Kubernetes), since WireGuard creates its UAPI socket under `/run/wireguard`.
 - With a read-only root filesystem:
   - Gluetun logs a warning if it cannot write to `/gluetun/servers`; set `STORAGE_SERVERS_ENABLED=no` to disable it, or mount a writable volume at `/gluetun/servers`.
-  - Gluetun rewrites `/etc/resolv.conf` to point to (usually) its own DNS server (127.0.0.1) or the plaintext DNS addresses configured. If `/etc/resolv.conf` is read-only, configure it with the desired nameservers (usually `nameserver 127.0.0.1`) before Gluetun starts, so Gluetun parses it and understands there is nothing to write.
-  - For OpenVPN, Gluetun adds a `nonrootuser` (uid/gid 1000) entry to `/etc/passwd` if it does not exist already. If `/etc/passwd` is read-only and does not contain the user, Gluetun logs a warning and runs OpenVPN as root.
+  - Gluetun rewrites `/etc/resolv.conf` to point to (usually) its own DNS server (127.0.0.1) or the plaintext DNS addresses configured.
+    If `/etc/resolv.conf` is read-only, configure it with the desired nameservers (usually `nameserver 127.0.0.1`) before Gluetun starts, so Gluetun parses it and understands there is nothing to write.
+  - For OpenVPN, Gluetun adds a `nonrootuser` (uid/gid 1000) entry to `/etc/passwd` if it does not exist already.
+    If `/etc/passwd` is read-only and does not contain the user, Gluetun logs a warning and runs OpenVPN as root.
 - Set `PUID=0` and `PGID=0` to avoid `/etc/passwd` writes and needing `CAP_CHOWN` for status files.
-- With `CAP_CHOWN` dropped, Gluetun cannot change the ownership of its status files; they remain owned by (container) `root:root` and Gluetun logs a warning. Adjust your expectations for these files.
-- Gluetun normally listens on port `53` for its internal DNS server. If it cannot bind port `53` due to a permission error, it listens on a random unprivileged port and redirects port `53` to it with the firewall. Alternatively you can set the `CAP_NET_BIND_SERVICE` capability or set the `net.ipv4.ip_unprivileged_port_start=53` sysctl.
+- With `CAP_CHOWN` dropped, Gluetun cannot change the ownership of its status files; they remain owned by (container) `root:root` and Gluetun logs a warning.
+  Adjust your expectations for these files.
+- Gluetun normally listens on port `53` for its internal DNS server.
+  If it cannot bind port `53` due to a permission error, it listens on a random unprivileged port and redirects port `53` to it with the firewall.
+  Alternatively you can set the `CAP_NET_BIND_SERVICE` capability or set the `net.ipv4.ip_unprivileged_port_start=53` sysctl.
 
 ## Podman
 
@@ -105,15 +110,18 @@ Gluetun still starts as (container) root inside the container to set up the tunn
 
 Keeping `/etc/resolv.conf` writable (for example by bind-mounting a writable file over it) lets Gluetun read the pod or cluster nameservers before rewriting `/etc/resolv.conf` to `127.0.0.1`, so local and cluster names continue to resolve through Gluetun.
 
-If `/etc/resolv.conf` must stay read-only, configure it with `nameserver 127.0.0.1` beforehand, as `dnsConfig` does above. Gluetun then skips rewriting it, but cannot capture the cluster DNS server, so local and cluster names will not resolve through Gluetun.
+If `/etc/resolv.conf` must stay read-only, configure it with `nameserver 127.0.0.1` beforehand, as `dnsConfig` does above.
+Gluetun then skips rewriting it, but cannot capture the cluster DNS server, so local and cluster names will not resolve through Gluetun.
 
 ## Seccomp
 
-Container runtimes already apply their default seccomp profile, which works with Gluetun. For a stricter default-deny allowlist, use the [Gluetun seccomp profile](https://github.com/passteque/gluetun/blob/master/seccomp.json):
+Container runtimes already apply their default seccomp profile, which works with Gluetun.
+For a stricter default-deny allowlist, use the [Gluetun seccomp profile](https://github.com/passteque/gluetun/blob/master/seccomp.json):
 
 - Docker: `--security-opt seccomp=/path/to/seccomp.json`
 - Podman: `--security-opt seccomp=/path/to/seccomp.json` or `SeccompProfile=/path/to/seccomp.json` in a Quadlet unit.
-- Kubernetes: set `seccompProfile.type: Localhost` and `seccompProfile.localhostProfile` to the profile path relative to the kubelet seccomp root. The example above uses `RuntimeDefault`.
+- Kubernetes: set `seccompProfile.type: Localhost` and `seccompProfile.localhostProfile` to the profile path relative to the kubelet seccomp root.
+  The example above uses `RuntimeDefault`.
 
 ### Excluded syscalls
 
@@ -121,12 +129,16 @@ The profile uses `SCMP_ACT_ERRNO` with `ENOSYS`, so any syscall not in the allow
 Normal Gluetun operation (firewall setup, DNS, HTTP/SOCKS proxies, health checks, and userspace or already-loaded kernel WireGuard) works under the profile.
 The following capability-gated or rare fallback paths are intentionally not allowed:
 
-- **Kernel module auto-loading (`CAP_SYS_MODULE`)**: `init_module`, `finit_module`, `delete_module`, `query_module`. Gluetun tries to load `wireguard` and `nf_conntrack_netlink` when not already available, but with the profile it falls back to checking `/proc/config.gz`. Use built-in or preloaded kernel modules, or userspace WireGuard.
-- **Creating `/dev/net/tun` (`CAP_MKNOD`)**: `mknod`, `mknodat`. Pass the device into the container instead (`--device /dev/net/tun` on Podman/Docker or a `hostPath` `CharDevice` volume on Kubernetes).
+- **Kernel module auto-loading (`CAP_SYS_MODULE`)**: `init_module`, `finit_module`, `delete_module`, `query_module`.
+  Gluetun tries to load `wireguard` and `nf_conntrack_netlink` when not already available, but with the profile it falls back to checking `/proc/config.gz`.
+  Use built-in or preloaded kernel modules, or userspace WireGuard.
+- **Creating `/dev/net/tun` (`CAP_MKNOD`)**: `mknod`, `mknodat`.
+  Pass the device into the container instead (`--device /dev/net/tun` on Podman/Docker or a `hostPath` `CharDevice` volume on Kubernetes).
 - **Mounts, namespaces and chroot**: `mount`, `umount`, `umount2`, `pivot_root`, `chroot`, `unshare`, `setns`, `mount_setattr`, `move_mount`, `open_tree`, `fsopen`, `fsconfig`, `fsmount`, `fspick`.
 - **Host, time and audit administration**: `sethostname`, `setdomainname`, `settimeofday`, `stime`, `clock_settime`, `clock_settime64`, `clock_adjtime`, `adjtimex`, `reboot`, `kexec_load`, `kexec_file_load`, `swapon`, `swapoff`, `syslog`, `acct`, `quotactl`, `quotactl_fd`, `ioperm`, `iopl`, `vhangup`, `seccomp`.
 - **Tracing, process control and kernel instrumentation**: `ptrace`, `process_vm_readv`, `process_vm_writev`, `process_madvise`, `process_mrelease`, `kcmp`, `pidfd_getfd`, `bpf`, `perf_event_open`, `userfaultfd`, `keyctl`.
-- **`io_uring`**: `io_uring_setup`, `io_uring_enter`, `io_uring_register`. Linux's asynchronous I/O interface; Gluetun does not use it and it is excluded to reduce kernel attack surface.
+- **`io_uring`**: `io_uring_setup`, `io_uring_enter`, `io_uring_register`.
+  Linux's asynchronous I/O interface; Gluetun does not use it and it is excluded to reduce kernel attack surface.
 - **SysV/POSIX IPC and mqueues**: `ipc`, `msg*`, `sem*`, `shm*`, `mq_*`.
 - **xattrs, memory locking and other optional interfaces**: the xattr family, `mlock*`, `munlock*`, `mbind`, `get_mempolicy`, `set_mempolicy`, `mincore`, `msync`, `readahead`, `pkey_*`, `memfd_secret`, `landlock_*`, `fanotify_*`, `name_to_handle_at`, `open_by_handle_at`, `lookup_dcookie`, `remap_file_pages`.
 - **Legacy/unused compatibility calls**: `personality`, `capget`, `accept`, `creat`, `fallocate`, `get_robust_list`, `getcpu`, `inotify_init`, `mkdir`, `readlink`, `setfsgid`, `setfsuid`, `sigprocmask`, `signalfd`, `signalfd4`, `signal`, `sync`, `syncfs`, `sync_file_range`, `timer_*`, `timerfd_*`, `ioprio_get`, `ioprio_set`, `alarm`, and architecture-specific aliases.
