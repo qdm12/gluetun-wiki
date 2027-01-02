@@ -17,5 +17,6 @@ Other setup pages are available in this directory, notably:
 - [Docker image tags](docker-image-tags.md)
 - [Servers listing and updating](servers.md)
 - [WireGuard](wireguard.md)
+- [More advanced setups](advanced)
 
 🐛 Found a bug in the Wiki?! [Please create an issue](https://github.com/qdm12/gluetun-wiki/issues/new)
